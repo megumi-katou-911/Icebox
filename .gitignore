@@ -1,0 +1,22 @@
+# Build output
+build/
+dist/*.apk
+dist/*.idsig
+android/assets/www/index.html
+
+# Signing material — never commit
+keys/
+*.jks
+*.keystore
+*.p12
+
+# Local tooling / IDE
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local test artifacts
+.tmp/
+*.log

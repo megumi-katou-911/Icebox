@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="page_bg">#FFF6F4EB</color>
+    <color name="ic_bg">#FF234D38</color>
+    <color name="nav_dark">#FF1E4433</color>
+</resources>
