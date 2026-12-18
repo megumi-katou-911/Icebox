@@ -1,4 +1,4 @@
-# Publish Icebox on GitHub
+# Publish ICEBOX on GitHub
 
 This repository is already structured as a standalone project. You can publish it without changing the app code.
 
@@ -20,7 +20,7 @@ From `D:\research论文\ai工作区\Icebox`:
 git init
 git branch -M main
 git add .
-git commit -m "Icebox v1.9.1: bilingual UI and open-source release"
+git commit -m "ICEBOX v2.0: lock, sequence, primer import, AI updates"
 git remote add origin https://github.com/megumi-katou-911/Icebox.git
 git push -u origin main
 ```
@@ -43,21 +43,23 @@ gh repo create Icebox --public --source=. --remote=origin --push
 Do not commit the APK to the repository. Upload it as a Release asset:
 
 1. GitHub → **Releases** → **Draft a new release**.
-2. Tag: `v1.9.1`.
-3. Title: `Icebox v1.9.1`.
+2. Tag: `v2.0`.
+3. Title: `ICEBOX v2.0`.
 4. Upload:
-   - `dist/Icebox_v1.9.1.apk`
-   - optional: `dist/Icebox_v1.9.1.html`
+   - `dist/ICEBOX_v2.0.apk`
+   - `dist/ICEBOX_v2.0.html`
+   - `xlsx.full.min.js`
+   - `docs/ICEBOX_功能演示_v2.0.pptx`
 5. Add release notes from `CHANGELOG.md` and publish.
 
 Or with GitHub CLI:
 
 ```powershell
-git tag v1.9.1
-git push origin v1.9.1
-gh release create v1.9.1 "dist/Icebox_v1.9.1.apk" "dist/Icebox_v1.9.1.html" `
-  --title "Icebox v1.9.1" `
-  --notes "Bilingual Chinese/English UI, Icebox rename, portable build."
+git tag v2.0
+git push origin v2.0
+gh release create v2.0 "dist/ICEBOX_v2.0.apk" "dist/ICEBOX_v2.0.html" "xlsx.full.min.js" "docs/ICEBOX_功能演示_v2.0.pptx" `
+  --title "ICEBOX v2.0" `
+  --notes "Lock, sequence tag, primer import/placement, thinking effort, no max_tokens cap, Android file picker fix."
 ```
 
 ## 4. Turn on GitHub Pages for the HTML app
@@ -117,7 +119,7 @@ $env:JAVA_HOME    = "C:\Program Files\Java\jdk-17"
 .\tools\build.ps1
 ```
 
-The output is `dist\Icebox_v1.9.1.apk`.
+The output is `dist\ICEBOX_v2.0.apk`.
 
 For a production signing key:
 
@@ -138,5 +140,5 @@ Back up the keystore and password. Android requires the same signing identity fo
 - [ ] Confirm `INTERNET` is the only permission.
 - [ ] Confirm no API key or signing key is committed.
 - [ ] Add a screenshot and feature list to the GitHub Release.
-- [ ] Tag the release `v1.9.1`.
+- [ ] Tag the release `v2.0`.
 - [ ] Enable GitHub Pages and test the URL.

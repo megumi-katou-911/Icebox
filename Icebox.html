@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef2e8">
-<title>Icebox · Lab Icebox Journal</title>
+<title>ICEBOX · Lab Sample Ledger</title>
 <style>
   /* =========================================================
      Icebox Journal — single-file ice box sample ledger
@@ -3508,6 +3508,46 @@
     #printRoot .pdf-page:last-child{break-after:auto;page-break-after:auto;}
     .pdf-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
+/* ICEBOX V2 lock + sequence */
+.box-lock-btn{width:29px;height:29px;border:1px solid rgba(47,96,72,.18);border-radius:8px;background:rgba(255,255,255,.65);font-size:13px;line-height:1;display:grid;place-items:center;flex:none;}
+.box-lock-btn.is-open{background:#fff;border-color:#b78a43;box-shadow:0 0 0 2px rgba(232,195,122,.25);}
+.free-cell-mode .cell{ cursor:grab; touch-action:none; }
+.free-cell-mode .cell:active{ cursor:grabbing; }
+.cell.is-drag-source{opacity:.45;}
+.cell.is-drag-target{outline:2px dashed #b78a43;outline-offset:-3px;background:#fff8e8!important;}
+.sequence-note{margin-top:7px;border:1px solid rgba(47,96,72,.12);border-radius:9px;background:rgba(241,246,235,.45);padding:6px;}
+.sequence-toggle{height:28px;border:1px solid rgba(47,96,72,.16);border-radius:7px;background:#fff;color:var(--ink-soft);font-size:9px;padding:0 9px;}
+.sequence-toggle.is-set{border-color:#8db796;color:#23543a;background:#f4fbf3;}
+.sequence-editor{margin-top:6px;}
+.sequence-editor textarea{width:100%;border:1px solid rgba(47,96,72,.18);border-radius:7px;padding:7px;font-family:var(--font-mono);font-size:9px;resize:vertical;background:#fffdf7;color:var(--ink);}
+.search-seq-toggle{height:25px;border:1px solid rgba(47,96,72,.14);border-radius:99px;background:rgba(255,255,255,.7);color:var(--ink-soft);font-size:7.5px;padding:0 8px;margin-left:auto;}
+.search-seq-toggle[aria-pressed="true"]{background:#f2f9f1;border-color:#9bc3a1;color:#23543a;}
+/* ICEBOX V2 primers */
+.primer-sources{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0;}
+.primer-source{border:1px dashed rgba(47,96,72,.24);border-radius:10px;background:rgba(241,246,235,.5);min-height:74px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);}
+.primer-source b{font-size:9px}.primer-source small{font-size:6.5px;color:var(--muted)}
+.primer-status{font-size:8px;color:var(--ink-soft);padding:7px 8px;border:1px solid rgba(47,96,72,.1);border-radius:7px;background:rgba(255,255,255,.45);}
+.primer-preview{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:180px;overflow:auto;}
+.primer-row{display:flex;align-items:center;gap:6px;border:1px solid rgba(47,96,72,.1);border-radius:6px;padding:5px 7px;font-size:8px;background:rgba(255,255,255,.55);}
+.primer-row b{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.primer-row small{font-family:var(--font-mono);font-size:6px;color:var(--muted);}
+.primer-placement{background:linear-gradient(135deg,#f7f3e5,#eef7ee);border:1px solid rgba(47,96,72,.16);border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm);}
+.primer-placement-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.primer-current{font-family:var(--font-serif);font-size:24px;font-weight:500;line-height:1.2;}
+.primer-progress{font-family:var(--font-mono);font-size:11px;color:var(--pine);white-space:nowrap;}
+.primer-seq{margin-top:5px;font-size:8px;color:var(--ink-soft);}
+.primer-seq details summary{cursor:pointer;font-family:var(--font-mono);font-size:8px;color:#23543a;}
+.primer-seq details div{font-family:var(--font-mono);font-size:9px;line-height:1.6;word-break:break-all;margin-top:4px;padding:5px 7px;border:1px dashed rgba(47,96,72,.18);border-radius:6px;background:rgba(255,255,255,.55);}
+.primer-next{font-size:7px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.primer-actions{display:flex;gap:6px;align-items:center;margin-top:8px;}
+.primer-actions button{height:28px;font-size:8px;}
+.primer-tip{font-size:7px;color:var(--muted);margin-left:auto;}
+.workspace-card.is-primer-mode .box-header{display:none;}
+.workspace-card.is-primer-mode .primer-placement{display:block;}
+.primer-placement{display:none;}
+/* ICEBOX V2 thinking + copy */
+.sequence-copy-btn,.primer-copy-btn{height:28px;border:1px solid rgba(47,96,72,.16);border-radius:7px;background:#fff;color:var(--ink-soft);font-size:8px;padding:0 8px;margin-left:5px;}
+.primer-copy-btn{height:23px;font-size:7px;vertical-align:middle;}
+.select-input{width:100%;height:38px;border:1px solid rgba(47,96,72,.18);border-radius:8px;background:#fff;padding:0 9px;font:inherit;color:var(--ink);}
 </style>
 </head>
 <body>
@@ -3545,8 +3585,8 @@
         <span></span><span></span><span class="filled"></span>
       </div>
       <div class="brand-copy">
-        <span class="brand-cn">Icebox</span>
-        <span class="brand-en">LAB ICEBOX JOURNAL · LOCAL LEDGER</span>
+        <span class="brand-cn">ICEBOX <small style="font-family:var(--font-mono);font-size:7px;color:var(--muted);letter-spacing:.08em">V2.0</small></span>
+        <span class="brand-en">LAB SAMPLE LEDGER · LOCAL ONLY</span>
       </div>
     </div>
     <div class="masthead-side">
@@ -3669,6 +3709,7 @@
         <div class="search-quick-row">
           <span class="search-quick-label">常用标签</span>
           <div class="search-quick-tags" id="searchQuickTags"></div>
+          <button type="button" class="search-seq-toggle" id="searchSequenceToggle" aria-pressed="false">序列❌ 不搜索序列</button>
         </div>
         <p class="search-scope">标签栏为空时，默认在冰盒、放置格、标签中搜索；填写标签或时间范围后，结果需同时满足。</p>
       </div>
@@ -3705,6 +3746,10 @@
           <label class="field" for="aiApiKey">
             <span class="field-label">DeepSeek API Key <small>仅保存在本机</small></span>
             <input id="aiApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+          </label>
+          <label class="field" for="aiThinking">
+            <span class="field-label">思考能力 <small>THINKING</small></span>
+            <select id="aiThinking" class="select-input"><option value="off">Off 关闭</option><option value="low">Low 低</option><option value="high">High 高</option><option value="max">Max 最大</option></select>
           </label>
           <div class="ai-config-actions">
             <button type="button" class="btn-primary" id="aiSaveKey">保存 Key</button>
@@ -3842,6 +3887,13 @@
       <input id="cellNameInput" type="text" maxlength="60" autocomplete="off" placeholder="输入样品名称；留空则使用坐标名">
     </label>
     <p class="field-help">改名或添加标签后，格子中会显示浅绿色圆圈，表示已有物品。</p>
+    <div class="sequence-note">
+      <button type="button" class="sequence-toggle" id="cellSequenceToggle">序列</button>
+      <button type="button" class="sequence-copy-btn" id="cellSequenceCopy" title="复制 引物名称：序列">复制</button>
+      <div class="sequence-editor" id="cellSequenceEditor" hidden>
+        <textarea id="cellSequenceInput" rows="3" placeholder="输入 DNA/RNA 序列，长度不限"></textarea>
+      </div>
+    </div>
 
     <div class="tags-section">
       <div class="section-inline-head"><label for="tagInput">自定义标签</label><span>例如：质粒、OD：1.89</span></div>
@@ -4202,6 +4254,22 @@
     </div>
     <input type="file" id="colorCameraInput" accept="image/*" capture="environment" hidden>
     <input type="file" id="colorGalleryInput" accept="image/*" hidden>
+  </div>
+</dialog>
+
+<dialog class="dialog primer-dialog" id="primerDialog" aria-labelledby="primerDialogTitle">
+  <div class="dialog-card" style="width:min(520px,calc(100vw - 24px))">
+    <div class="dialog-top"><div><p class="dialog-eyebrow">ADD PRIMERS</p><h2 id="primerDialogTitle">添加引物</h2><p class="dialog-intro">表格不限厂家，或使用图库 / 拍照识别。识别后逐格点击放置。</p></div><button type="button" class="dialog-close" data-close-dialog="primerDialog">×</button></div>
+    <div class="primer-sources">
+      <button type="button" class="primer-source" id="primerTableBtn"><b>上传文件</b><small>任意文件 / 图片</small></button>
+      <button type="button" class="primer-source" id="primerGalleryBtn"><b>图库上传</b><small>合成报告照片</small></button>
+      <button type="button" class="primer-source" id="primerCameraBtn"><b>拍照上传</b><small>直接拍报告</small></button>
+    </div>
+    <input type="file" id="primerTableInput" hidden>
+    <input type="file" id="primerGalleryInput" accept="image/*" hidden>
+    <input type="file" id="primerCameraInput" accept="image/*" capture="environment" hidden>
+    <div class="primer-status" id="primerStatus">选择一种来源开始识别。</div>
+    <div class="primer-preview" id="primerPreview"></div>
   </div>
 </dialog>
 
@@ -4888,6 +4956,7 @@ const ui = {
   batchSuppressClick: false,
   aiMessages: [],
   aiApiKey: '',
+  aiThinking: 'max',
   aiBusy: false,
   aiConfigOpen: false,
   colorBoxId: null,
@@ -5038,7 +5107,7 @@ function photosForBox(box) {
 
 function isCellOccupied(cell) {
   if (!cell || typeof cell !== 'object') return false;
-  return Boolean(String(cell.customName ?? '').trim()) || (Array.isArray(cell.labels) && cell.labels.length > 0);
+  return Boolean(String(cell.customName ?? '').trim()) || (Array.isArray(cell.labels) && cell.labels.length > 0) || Boolean(String(cell.sequence || '').trim());
 }
 
 function cellDisplayName(box, row, col) {
@@ -6090,7 +6159,8 @@ function gatherSearchResults() {
           const fields = [
             { source: '格子名称', text: displayName },
             { source: '坐标', text: coordinate, fuzzy: false },
-            ...labels.map((label) => ({ source: '标签', text: label }))
+            ...labels.map((label) => ({ source: '标签', text: label })),
+            ...(ui.searchIncludeSequence && cell.sequence ? [{ source: '序列', text: cell.sequence }] : [])
           ];
           mainMatch = bestSearchField(keyword, fields);
           if (!mainMatch) continue;
@@ -6297,6 +6367,7 @@ function openSearchResult(kind, boxId, row, col) {
 function renderActive() {
   if (ui.batchSelection) clearBatchSelection();
   const box = getActiveBox();
+  document.body.classList.toggle('free-cell-mode', Boolean(box?.freeMove));
   renderWorkstrip(box);
   renderActionDock();
   const container = $id('activeContent');
@@ -6350,7 +6421,8 @@ function workspaceMarkup(box) {
   const createdAt = formatDateTime(box.createdAt);
 
   return `
-    <article class="workspace-card" data-box-id="${escapeAttr(box.id)}">
+    <article class="workspace-card${box.primerSession ? ' is-primer-mode' : ''}" data-box-id="${escapeAttr(box.id)}">
+      ${box.primerSession ? primerBannerMarkup(box) : ''}
       <header class="box-header">
         <div class="box-head-main">
           <div class="box-status-row">
@@ -6360,6 +6432,7 @@ function workspaceMarkup(box) {
           <label class="sr-only" for="boxNameInput">冰盒名称</label>
           <div class="name-row">
             ${boxColor(box) ? `<span class="box-color-bar" style="background:${boxColor(box)}" title="冰盒标记颜色：${boxColor(box)}"></span>` : ''}
+            <button type="button" class="box-lock-btn${box.freeMove ? ' is-open' : ''}" data-action="lock" aria-pressed="${box.freeMove ? 'true' : 'false'}" title="${box.freeMove ? '当前已解锁，点击锁定' : '当前锁定，点击解锁后自由移动格子'}">${box.freeMove ? '🔓' : '🔒'}</button>
             <div class="name-field">
               <input class="name-input" id="boxNameInput" type="text" maxlength="${MAX_BOX_NAME}"
                 value="${name}" placeholder="未命名冰盒" autocomplete="off" aria-label="冰盒名称">
@@ -6382,6 +6455,7 @@ function workspaceMarkup(box) {
           </div>
         </div>
         <div class="box-head-actions">
+          <button type="button" class="ghost-btn" data-action="primer"><span>添加引物</span></button>
           <button type="button" class="ghost-btn photo-trigger" data-action="photo"
             aria-label="${photos.length ? `查看位置照片，共 ${photos.length} 张` : '上传位置照片'}">
             ${cover
@@ -6454,7 +6528,8 @@ function cellButtonMarkup(box, row, col) {
   const labels = Array.isArray(cell?.labels) ? cell.labels : [];
   const displayName = customName || coord;
   const showCoord = Boolean(customName && customName !== coord);
-  const tagLabel = labels.length
+  const seq = String(cell?.sequence || '').trim();
+  const tagLabel = seq ? '序列✅' : labels.length
     ? `${labels[0]}${labels.length > 1 ? ` +${labels.length - 1}` : ''}`
     : '';
   const edited = cell?.editedAt ? `；编辑于 ${formatDateTime(cell.editedAt)}` : '';
@@ -6571,6 +6646,7 @@ function openCellDialog(boxId, row, col) {
   const cell = box.cells?.[cellKey(row, col)] || null;
   ui.activeCell = { boxId, row, col };
   ui.pendingTags = Array.isArray(cell?.labels) ? [...cell.labels] : [];
+  ui.pendingSequence = String(cell?.sequence || '');
 
   const coordinate = $id('cellCoordinate');
   const position = $id('cellPosition');
@@ -6749,10 +6825,12 @@ function handleCellSave(event) {
   const oldCell = box.cells?.[key] || null;
   const name = nameInput.value.trim().slice(0, MAX_SAMPLE_NAME);
   const labels = normalizeLabels(ui.pendingTags);
-  const occupied = Boolean(name) || labels.length > 0;
+  const sequence = String(ui.pendingSequence || '').trim();
+  const occupied = Boolean(name) || labels.length > 0 || Boolean(sequence);
   const sameContent = Boolean(oldCell)
     && String(oldCell.customName ?? '') === name
-    && labelsEqual(Array.isArray(oldCell.labels) ? oldCell.labels : [], labels);
+    && labelsEqual(Array.isArray(oldCell.labels) ? oldCell.labels : [], labels)
+    && String(oldCell.sequence || '') === sequence;
   let changed = false;
 
   if (!occupied) {
@@ -6764,7 +6842,7 @@ function handleCellSave(event) {
     const editedAt = oldCell && sameContent
       ? (oldCell.editedAt || Date.now())
       : Date.now();
-    box.cells[key] = { customName: name, labels, editedAt };
+    box.cells[key] = { customName: name, labels, editedAt, sequence };
     changed = !sameContent || !oldCell?.editedAt;
   }
 
@@ -7315,6 +7393,8 @@ function startBatchAutoScroll() {
 }
 
 function handleBatchPointerDown(event) {
+  const activeBox = getActiveBox();
+  if (activeBox?.freeMove) return;
   if (ui.batchSelection) return;
   if (event.pointerType === 'mouse' && event.button !== 0) return;
   if (event.isPrimary === false) return;
@@ -7390,6 +7470,18 @@ function handleBatchPointerCancel(event) {
   if (ui.batchSelection) clearBatchSelection();
 }
 
+async function copyText(text) {
+  const value = String(text || '');
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(value); return; }
+  } catch (error) { /* fallback */ }
+  const area = document.createElement('textarea');
+  area.value = value; area.style.position = 'fixed'; area.style.opacity = '0';
+  document.body.appendChild(area); area.focus(); area.select();
+  try { document.execCommand('copy'); } catch (error) { /* ignore */ }
+  area.remove();
+}
+
 function readFileDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -7408,7 +7500,7 @@ function loadImage(dataUrl) {
   });
 }
 
-async function compressImageFile(file, maxDimension = 1400) {
+async function compressImageFile(file, maxDimension = 1400, quality = 0.82) {
   const source = await readFileDataUrl(file);
   const image = await loadImage(source);
   const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth || 1, image.naturalHeight || 1));
@@ -7422,7 +7514,7 @@ async function compressImageFile(file, maxDimension = 1400) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
   ctx.drawImage(image, 0, 0, width, height);
-  return canvas.toDataURL('image/jpeg', 0.82);
+  return canvas.toDataURL('image/jpeg', quality);
 }
 
 function parseAiNameList(text) {
@@ -8100,6 +8192,7 @@ function loadAiConfig() {
   try {
     const parsed = JSON.parse(localStorage.getItem(AI_CONFIG_KEY) || '{}');
     ui.aiApiKey = typeof parsed.apiKey === 'string' ? parsed.apiKey : '';
+    ui.aiThinking = ['off','low','high','max'].includes(parsed.thinking) ? parsed.thinking : 'max';
   } catch (error) {
     ui.aiApiKey = '';
   }
@@ -8107,7 +8200,7 @@ function loadAiConfig() {
 
 function saveAiConfig() {
   try {
-    localStorage.setItem(AI_CONFIG_KEY, JSON.stringify({ apiKey: ui.aiApiKey }));
+    localStorage.setItem(AI_CONFIG_KEY, JSON.stringify({ apiKey: ui.aiApiKey, thinking: ui.aiThinking || 'max' }));
   } catch (error) {
     // Ignore storage quota failures.
   }
@@ -8220,13 +8313,19 @@ function parseDeepSeekContent(bodyText) {
 
 async function callDeepSeek(messages, options = {}) {
   if (!aiConfigured()) throw new Error('请先配置 DeepSeek API Key');
+  const thinking = ui.aiThinking || 'max';
   const payload = {
     model: AI_MODEL,
     messages,
-    temperature: options.temperature ?? 0.2,
-    max_tokens: options.maxTokens ?? 1200,
     stream: false
   };
+  if (thinking === 'off') {
+    payload.thinking = { type: 'disabled' };
+    payload.temperature = options.temperature ?? 0.2;
+  } else {
+    payload.thinking = { type: 'enabled' };
+    payload.reasoning_effort = thinking;
+  }
   if (window.AndroidBridge && typeof window.AndroidBridge.deepSeekChat === 'function') {
     const raw = window.AndroidBridge.deepSeekChat(ui.aiApiKey.trim(), JSON.stringify(payload));
     let wrapped;
@@ -8303,6 +8402,8 @@ function renderAiView() {
   }
   if (config) config.hidden = !ui.aiConfigOpen;
   if (keyInput && document.activeElement !== keyInput) keyInput.value = ui.aiApiKey;
+  const thinkingInput = $id('aiThinking');
+  if (thinkingInput) thinkingInput.value = ui.aiThinking || 'max';
   if (context) context.textContent = isEnglish() ? `${aiContextSummary()} · model ${AI_MODEL}` : `${aiContextSummary()} · 模型 ${AI_MODEL}`;
   if (send) send.disabled = ui.aiBusy;
   renderAiMessages();
@@ -9176,6 +9277,8 @@ function bindEvents() {
     }
     const cell = event.target.closest('.cell');
     if (cell) {
+      const pbox = findBox(cell.closest('[data-box-id]')?.dataset.boxId);
+      if (pbox?.primerSession) { placeCurrentPrimer(pbox, Number(cell.dataset.r), Number(cell.dataset.c)); return; }
       if (ui.batchDeleteMode) {
         event.preventDefault();
         toast('批量删除模式：请长按拖动框选要删除的格子');
@@ -9192,7 +9295,17 @@ function bindEvents() {
     if (!card) return;
     const box = findBox(card.dataset.boxId);
     if (!box) return;
-    if (action.dataset.action === 'photo') {
+    if (action.dataset.action === 'primer') {
+      openPrimerDialog(box.id);
+    } else if (action.dataset.action === 'primerCopy') {
+      const session = box.primerSession;
+      const primer = session?.items?.[session.index];
+      if (primer) { copyText(`${primer.name}：${primer.sequence}`).then(() => toast('已复制：名称：序列')); }
+    } else if (action.dataset.action === 'primerUndo') {
+      undoPrimerPlacement(box);
+    } else if (action.dataset.action === 'primerCancel') {
+      box.primerSession = null; schedulePersist(); renderActive();
+    } else if (action.dataset.action === 'photo') {
       if (photosForBox(box).length) openPhotoDialog(box.id);
       else startPhotoUpload(box.id);
     } else if (action.dataset.action === 'pdf') {
@@ -9203,6 +9316,11 @@ function bindEvents() {
       setBatchDeleteMode(!ui.batchDeleteMode);
     } else if (action.dataset.action === 'boxColor') {
       openColorDialog(box.id);
+    } else if (action.dataset.action === 'lock') {
+      box.freeMove = !box.freeMove;
+      schedulePersist();
+      renderActive();
+      toast(box.freeMove ? '已解锁：可拖动格子，拖到已有内容会询问是否覆盖' : '已锁定：格子坐标固定');
     }
   });
 
@@ -9399,6 +9517,43 @@ function bindEvents() {
     ui.pendingTags = [];
   });
 
+  const seqToggle = $id('cellSequenceToggle');
+  const seqEditor = $id('cellSequenceEditor');
+  const seqInput = $id('cellSequenceInput');
+  const syncSeqUI = () => {
+    const value = String(ui.pendingSequence || '').trim();
+    if (seqInput) seqInput.value = value;
+    if (seqToggle) { seqToggle.textContent = value ? '序列✅' : '序列'; seqToggle.classList.toggle('is-set', Boolean(value)); }
+  };
+  seqToggle?.addEventListener('click', () => {
+    if (!seqEditor) return;
+    seqEditor.hidden = !seqEditor.hidden;
+    if (!seqEditor.hidden) { syncSeqUI(); seqInput?.focus(); }
+  });
+  seqInput?.addEventListener('input', () => { ui.pendingSequence = seqInput.value; syncSeqUI(); });
+  $id('cellSequenceCopy')?.addEventListener('click', async () => {
+    const ctx = ui.activeCell;
+    const box = ctx ? findBox(ctx.boxId) : null;
+    const cell = box && ctx ? box.cells?.[cellKey(ctx.row, ctx.col)] : null;
+    const name = String($id('cellNameInput')?.value || cell?.customName || (ctx ? coordinateFor(ctx.row, ctx.col) : '')).trim();
+    const seq = String(ui.pendingSequence || cell?.sequence || '').trim();
+    if (!seq) { toast('这个格子还没有序列', 'error'); return; }
+    copyText(`${name}：${seq}`).then(() => toast('已复制：名称：序列'));
+  });
+  if (seqInput) {
+    const originalSequenceSearch = () => {};
+    const seqObserver = new MutationObserver(() => {
+      if ($id('cellDialog')?.open) syncSeqUI();
+    });
+    seqObserver.observe($id('cellDialog'), { attributes: true, attributeFilter: ['open'] });
+  }
+  $id('searchSequenceToggle')?.addEventListener('click', () => {
+    ui.searchIncludeSequence = !ui.searchIncludeSequence;
+    $id('searchSequenceToggle').textContent = ui.searchIncludeSequence ? '序列✅ 搜索序列' : '序列❌ 不搜索序列';
+    $id('searchSequenceToggle').setAttribute('aria-pressed', ui.searchIncludeSequence ? 'true' : 'false');
+    scheduleSearchResults();
+  });
+
   $id('photoInput')?.addEventListener('change', handlePhotoInputChange);
   $id('addPhotoBtn')?.addEventListener('click', () => {
     const box = findBox(ui.photoBoxId) || getActiveBox();
@@ -9535,6 +9690,11 @@ function bindEvents() {
     renderAiView();
     if (ui.aiConfigOpen) $id('aiApiKey')?.focus();
   });
+  $id('aiThinking')?.addEventListener('change', (event) => {
+    ui.aiThinking = ['off','low','high','max'].includes(event.target.value) ? event.target.value : 'max';
+    saveAiConfig();
+    toast('思考能力已设为 ' + ui.aiThinking.toUpperCase());
+  });
   $id('aiSaveKey')?.addEventListener('click', () => {
     ui.aiApiKey = String($id('aiApiKey')?.value || '').trim();
     if (!ui.aiApiKey) {
@@ -9621,6 +9781,320 @@ function init() {
 }
 
 init();
+
+</script>
+<script src="xlsx.full.min.js"></script>
+<script>
+/* ICEBOX V2 unlocked cell drag */
+(function(){
+  const content = document.getElementById('activeContent');
+  if (!content) return;
+  let press = null;
+  function cellAt(x,y){ const el=document.elementFromPoint(x,y); return el?.closest?.('.cell') || null; }
+  function clearTargets(){ document.querySelectorAll('.cell.is-drag-target').forEach(c=>c.classList.remove('is-drag-target')); }
+  content.addEventListener('pointerdown', (e)=>{
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const box = getActiveBox();
+    if (!box || !box.freeMove) return;
+    const cell = e.target.closest('.cell'); if (!cell) return;
+    const srcKey = cellKey(Number(cell.dataset.r), Number(cell.dataset.c));
+    if (!box.cells?.[srcKey]) return;
+    press = { boxId: box.id, srcKey, sx: e.clientX, sy: e.clientY, moved:false, cell };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp, {once:true});
+    window.addEventListener('pointercancel', onUp, {once:true});
+  }, {capture:true});
+  function onMove(e){
+    if (!press) return;
+    if (!press.moved && Math.hypot(e.clientX-press.sx,e.clientY-press.sy) < 8) return;
+    press.moved = true; press.cell.classList.add('is-drag-source');
+    const target = cellAt(e.clientX,e.clientY);
+    clearTargets();
+    if (target) target.classList.add('is-drag-target');
+  }
+  async function onUp(e){
+    window.removeEventListener('pointermove', onMove);
+    const p = press; press = null;
+    if (!p) return;
+    const box = findBox(p.boxId);
+    clearTargets(); p.cell.classList.remove('is-drag-source');
+    if (!p.moved || !box) return;
+    const target = cellAt(e.clientX,e.clientY);
+    if (!target) return;
+    const dstKey = cellKey(Number(target.dataset.r), Number(target.dataset.c));
+    if (dstKey === p.srcKey) return;
+    const old = box.cells?.[dstKey];
+    if (old && isCellOccupied(old)) {
+      ui.batchSuppressClick = true;
+      const ok = await askConfirm({ title:'覆盖已有格子？', message:`目标格子已有内容，是否用「${box.cells[p.srcKey].customName || '当前格子'}」覆盖？`, confirmText:'覆盖', symbol:'!' });
+      if (!ok) return;
+    }
+    box.cells[dstKey] = box.cells[p.srcKey];
+    delete box.cells[p.srcKey];
+    ui.batchSuppressClick = true;
+    schedulePersist(); renderActive();
+    toast('已移动格子；原坐标清空，名称和标签保持不变');
+  }
+})();
+</script>
+<script>
+/* ICEBOX V2 primer import and placement mode */
+(function () {
+  let dialogBoxId = null;
+  let parsed = [];
+
+  function primerBannerMarkup(box) {
+    const session = box.primerSession;
+    if (!session || !session.items || !session.items.length) return '';
+    const p = session.items[session.index];
+    if (!p) return '';
+    const next = session.items.slice(session.index + 1, session.index + 5).map((x) => x.name).join('、');
+    return `<div class="primer-placement">
+      <div class="primer-placement-top">
+        <div><div class="primer-current">${escapeHtml(p.name)}</div>
+          <div class="primer-seq"><details><summary>序列✅</summary><div>${escapeHtml(p.sequence)}</div></details><button type="button" class="primer-copy-btn" data-action="primerCopy" title="复制 名称：序列">复制</button>${p.tm ? `<div style="margin-top:3px;font-family:var(--font-mono);font-size:8px">TM: ${escapeHtml(p.tm)}</div>` : ''}</div>
+        </div>
+        <div style="text-align:right"><div class="primer-progress">${session.index + 1} / ${session.items.length}</div>${next ? `<div class="primer-next">接下来：${escapeHtml(next)}</div>` : '<div class="primer-next">最后一条</div>'}</div>
+      </div>
+      <div class="primer-actions"><button type="button" class="btn-secondary" data-action="primerUndo">↶ 撤销上一条</button><button type="button" class="btn-secondary" data-action="primerCancel">结束放置</button><span class="primer-tip">点击空格放入；点到已有内容会询问是否覆盖</span></div>
+    </div>`;
+  }
+
+  function openPrimerDialog(boxId) {
+    dialogBoxId = boxId;
+    parsed = [];
+    const status = $id('primerStatus');
+    if (status) status.textContent = '选择一种来源开始识别。';
+    const preview = $id('primerPreview');
+    if (preview) preview.innerHTML = '';
+    $id('primerDialog')?.showModal();
+  }
+
+  function cleanHeader(h) {
+    return String(h || '').replace(/[*：:()（）\s]/g, '').replace(/5'to3'/ig, '').replace(/5'to3'/ig, '');
+  }
+
+  function primerFromRecord(name, sequence, tm, fields) {
+    const tags = [];
+    if (tm !== undefined && tm !== null && String(tm).trim() !== '') tags.push(`TM: ${String(tm).trim()}`);
+    for (const [k, v] of Object.entries(fields || {})) {
+      if (!k) continue;
+      const val = String(v ?? '').trim();
+      if (!val || val === '0') continue;
+      const label = cleanHeader(k);
+      if (!label) continue;
+      tags.push(`${label}: ${val}`);
+    }
+    return { name: String(name || '').trim(), sequence: String(sequence || '').trim(), tm: String(tm ?? '').trim(), tags };
+  }
+
+  function extractPrimersFromRows(rows) {
+    let headerIndex = -1;
+    let headers = [];
+    for (let i = 0; i < rows.length; i += 1) {
+      const row = rows[i].map((x) => cleanHeader(x));
+      if (row.some((h) => /引物名称|primername|^名称$/i.test(h)) && row.some((h) => /序列|sequence/i.test(h))) {
+        headerIndex = i; headers = rows[i].map((x) => String(x || '')); break;
+      }
+    }
+    if (headerIndex < 0) return [];
+    const find = (re) => headers.findIndex((h) => re.test(cleanHeader(h)));
+    const nameCol = find(/引物名称|primername|^名称$/i);
+    const seqCol = find(/引物序列|序列|sequence/i);
+    const tmCol = find(/^TM|TM值|Tm值|melting/i);
+    if (nameCol < 0 || seqCol < 0) return [];
+    const out = [];
+    for (let r = headerIndex + 1; r < rows.length; r += 1) {
+      const row = rows[r];
+      const name = String(row[nameCol] || '').trim();
+      const sequence = String(row[seqCol] || '').trim();
+      if (!name || !sequence || /^0+$/.test(name)) continue;
+      const fields = {};
+      headers.forEach((h, c) => {
+        if (c === nameCol || c === seqCol || c === tmCol) return;
+        const k = cleanHeader(h);
+        if (!k) return;
+        const val = String(row[c] ?? '').trim();
+        if (val && val !== '0') fields[k] = val;
+      });
+      out.push(primerFromRecord(name, sequence, tmCol >= 0 ? row[tmCol] : '', fields));
+    }
+    return out;
+  }
+
+  async function readTableFile(file) {
+    let rows = [];
+    if (/\.json$/i.test(file.name)) {
+      const raw = await file.text();
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.primers) ? parsed.primers : []);
+      return list.map((p) => primerFromRecord(p.name, p.sequence, p.tm, p.fields || p)).filter((p) => p.name && p.sequence);
+    }
+    if (/\.(csv|tsv|txt)$/i.test(file.name)) {
+      const text = await file.text();
+      const wb = XLSX.read(text, { type: 'string' });
+      rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    } else {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    }
+    return extractPrimersFromRows(rows);
+  }
+
+  function parseJsonArray(text) {
+    let raw = String(text || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    const tryParse = (value) => {
+      try {
+        const obj = JSON.parse(value);
+        if (Array.isArray(obj)) return obj;
+        if (Array.isArray(obj?.primers)) return obj.primers;
+        if (Array.isArray(obj?.items)) return obj.items;
+        if (Array.isArray(obj?.data)) return obj.data;
+      } catch (e) { /* ignore */ }
+      return null;
+    };
+    let parsed = tryParse(raw);
+    if (parsed) return parsed;
+    const arrayStart = raw.indexOf('['), arrayEnd = raw.lastIndexOf(']');
+    if (arrayStart >= 0 && arrayEnd > arrayStart) {
+      parsed = tryParse(raw.slice(arrayStart, arrayEnd + 1));
+      if (parsed) return parsed;
+    }
+    const objectStart = raw.indexOf('{'), objectEnd = raw.lastIndexOf('}');
+    if (objectStart >= 0 && objectEnd > objectStart) {
+      parsed = tryParse(raw.slice(objectStart, objectEnd + 1));
+      if (parsed) return parsed;
+    }
+    return [];
+  }
+
+  async function primerImageBlocks(file) {
+    const source = await readFileDataUrl(file);
+    const image = await loadImage(source);
+    const w = image.naturalWidth || image.width || 1;
+    const h = image.naturalHeight || image.height || 1;
+    const parts = h > 2200 ? 3 : h > 1500 ? 2 : 1;
+    if (parts === 1) return [source];
+    const overlap = 90;
+    const sliceH = Math.ceil(h / parts);
+    const blocks = [];
+    for (let i = 0; i < parts; i += 1) {
+      const y0 = Math.max(0, i * sliceH - overlap);
+      const y1 = Math.min(h, (i + 1) * sliceH + overlap);
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = y1 - y0;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return [source];
+      ctx.drawImage(image, 0, y0, w, y1 - y0, 0, 0, w, y1 - y0);
+      blocks.push(canvas.toDataURL('image/png'));
+    }
+    return blocks;
+  }
+
+  async function readImageFile(file) {
+    if (!aiConfigured()) throw new Error('请先在 AI 页配置 DeepSeek API Key');
+    const images = await primerImageBlocks(file);
+    const prompt = `请识别这组引物合成报告/订单照片中的全部引物。图片可能是同一份报告从上到下的分块，请按顺序合并、去重。返回严格 JSON 数组。每个元素格式：
+{"name":"引物名称","sequence":"5'到3'序列","tm":"TM值，没有则空字符串","fields":{"5'修饰":"非空才写","纯度级别":"","碱基数":"","OD":"","nmol":"","管数":"","交付形式":"","备注":""}}
+只返回 JSON 数组，不要 Markdown，不要解释。空字段不要加入 fields。`;
+    const answer = await callDeepSeek([
+      { role: 'system', content: '你是实验室引物订单识别助手，只输出严格 JSON 数组。' },
+      { role: 'user', content: [ { type: 'text', text: prompt }, ...images.map((url) => ({ type: 'image_url', image_url: { url, detail: 'high' } })) ] }
+    ], { maxTokens: 16000, temperature: 0 });
+    const list = parseJsonArray(answer);
+    return list.map((p) => primerFromRecord(p.name, p.sequence, p.tm, p.fields || {})).filter((p) => p.name && p.sequence);
+  }
+
+  function renderPrimerPreview(list) {
+    const host = $id('primerPreview');
+    if (host) host.innerHTML = list.map((p) => `<div class="primer-row"><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.sequence)}${p.tm ? ' · TM ' + escapeHtml(p.tm) : ''}</small></div>`).join('');
+  }
+
+  function startPrimerPlacement(box, list) {
+    if (!box || !list.length) return;
+    box.primerSession = { items: list, index: 0, history: [] };
+    schedulePersist();
+    $id('primerDialog')?.close();
+    renderActive();
+    toast(`已识别 ${list.length} 条引物。点击空格逐格放置。`);
+  }
+
+  function finishPrimerPlacement(box) {
+    box.primerSession = null;
+    schedulePersist();
+    renderActive();
+    toast('全部引物已放置，已恢复原冰盒界面');
+  }
+
+  async function placeCurrentPrimer(box, row, col) {
+    const session = box.primerSession;
+    if (!session) return;
+    const p = session.items[session.index];
+    if (!p) { finishPrimerPlacement(box); return; }
+    const key = cellKey(row, col);
+    const old = box.cells?.[key];
+    if (old && isCellOccupied(old)) {
+      const ok = await askConfirm({ title: '覆盖已有格子？', message: `「${p.name}」将覆盖该格原有内容，是否继续？`, confirmText: '覆盖', symbol: '!' });
+      if (!ok) return;
+    }
+    const prev = old ? JSON.parse(JSON.stringify(old)) : null;
+    session.history.push({ key, prev });
+    box.cells[key] = { customName: p.name, labels: p.tags, editedAt: Date.now(), sequence: p.sequence };
+    session.index += 1;
+    schedulePersist();
+    if (session.index >= session.items.length) finishPrimerPlacement(box);
+    else renderActive();
+  }
+
+  function undoPrimerPlacement(box) {
+    const session = box.primerSession;
+    if (!session || !session.history.length) { toast('没有可撤销的放置', 'error'); return; }
+    const last = session.history.pop();
+    if (last.prev) box.cells[last.key] = last.prev; else delete box.cells[last.key];
+    session.index = Math.max(0, session.index - 1);
+    schedulePersist();
+    renderActive();
+    toast('已撤销上一条放置');
+  }
+
+  async function handlePrimerFile(file, mode) {
+    if (!file) return;
+    const status = $id('primerStatus');
+    const box = findBox(dialogBoxId) || getActiveBox();
+    if (!box) return;
+    try {
+      if (status) status.textContent = mode === 'table' ? '正在识别表格…' : '正在用 DeepSeek 识别图片…';
+      const isImage = /^image\//.test(file.type || '') || /\.(png|jpe?g|gif|webp|heic|heif)$/i.test(file.name || '');
+      const actualMode = mode === 'table' && isImage ? 'image' : mode;
+      const list = actualMode === 'table' ? await readTableFile(file) : await readImageFile(file);
+      if (!list.length) throw new Error('没有识别到引物名称和序列');
+      parsed = list;
+      renderPrimerPreview(list);
+      if (status) status.textContent = `识别到 ${list.length} 条引物，开始逐格放置。`;
+      startPrimerPlacement(box, list);
+    } catch (error) {
+      if (status) status.textContent = '识别失败：' + error.message;
+      toast('引物识别失败：' + error.message, 'error');
+    }
+  }
+
+  function bindPrimerDialog() {
+    $id('primerTableBtn')?.addEventListener('click', () => $id('primerTableInput')?.click());
+    $id('primerGalleryBtn')?.addEventListener('click', () => $id('primerGalleryInput')?.click());
+    $id('primerCameraBtn')?.addEventListener('click', () => $id('primerCameraInput')?.click());
+    $id('primerTableInput')?.addEventListener('change', (e) => { const f=e.target.files?.[0]; e.target.value=''; handlePrimerFile(f, 'table'); });
+    $id('primerGalleryInput')?.addEventListener('change', (e) => { const f=e.target.files?.[0]; e.target.value=''; handlePrimerFile(f, 'image'); });
+    $id('primerCameraInput')?.addEventListener('change', (e) => { const f=e.target.files?.[0]; e.target.value=''; handlePrimerFile(f, 'image'); });
+  }
+
+  window.openPrimerDialog = openPrimerDialog;
+  window.primerBannerMarkup = primerBannerMarkup;
+  window.placeCurrentPrimer = placeCurrentPrimer;
+  window.undoPrimerPlacement = undoPrimerPlacement;
+  document.addEventListener('DOMContentLoaded', bindPrimerDialog);
+  if (document.readyState !== 'loading') bindPrimerDialog();
+})();
 
 </script>
 </body>

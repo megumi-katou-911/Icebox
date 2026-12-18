@@ -65,6 +65,8 @@ if (-not $KS_ALIAS) { $KS_ALIAS = "icebox" }
 # Keep the web app and the APK asset in sync.
 New-Item -ItemType Directory "android\assets\www" -Force | Out-Null
 Copy-Item "Icebox.html" "android\assets\www\index.html" -Force
+Copy-Item "xlsx.full.min.js" "android\assets\www\xlsx.full.min.js" -Force
+Copy-Item "Icebox.html" "dist\ICEBOX_v2.0.html" -Force
 
 Write-Host "==> clean build dir" -ForegroundColor Cyan
 if (Test-Path "build") { Remove-Item "build" -Recurse -Force }
@@ -134,6 +136,7 @@ try {
     }
     $assetMap = @{
         "assets/www/index.html" = "android\assets\www\index.html"
+        "assets/www/xlsx.full.min.js" = "android\assets\www\xlsx.full.min.js"
     }
     foreach ($entry in $assetMap.Keys) {
         if (-not $zip.GetEntry($entry)) {
@@ -162,7 +165,7 @@ if (-not (Test-Path $KS)) {
     if ($LASTEXITCODE -ne 0) { throw "keytool FAILED" }
 }
 
-$OUT_APK = "dist\Icebox_v1.9.1.apk"
+$OUT_APK = "dist\ICEBOX_v2.0.apk"
 Invoke-Step "apksigner" "$BT\apksigner.bat" @(
     "sign",
     "--ks", $KS,

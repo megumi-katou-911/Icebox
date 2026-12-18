@@ -1,13 +1,14 @@
 <div align="center">
 
-# Icebox
+# ICEBOX
 
 **The offline-first lab icebox ledger.**
 
 Record every well, tag, photo, and archive — on your device.
 
-[Download APK](https://github.com/megumi-katou-911/Icebox/releases/download/v1.9.1/Icebox_v1.9.1.apk) ·
+[Download APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk) ·
 [Open web app](https://megumi-katou-911.github.io/Icebox/) ·
+[V2.0 presentation](docs/ICEBOX_功能演示_v2.0.pptx) ·
 [Features](#feature-tour) ·
 [Build from source](#build-from-source)
 
@@ -15,11 +16,11 @@ Record every well, tag, photo, and archive — on your device.
 
 </div>
 
-Icebox is a single-file web app and a small Android wrapper for laboratory freezer/icebox records. No account. No server. No telemetry. Your boxes, samples, tags, photos, and settings stay in local browser storage.
+ICEBOX is a single-page web app and a small Android wrapper for laboratory freezer/icebox records. No account. No server. No telemetry. Your boxes, samples, tags, photos, and settings stay in local browser storage.
 
 Optional AI features connect to DeepSeek **only when you ask**. The API key stays on your device.
 
-## Why Icebox
+## Why ICEBOX
 
 - **Fast to record.** Tap a well, type a sample name, add tags, move on.
 - **Easy to find.** Search across boxes, wells, coordinates, tags, and dates.
@@ -37,6 +38,8 @@ Optional AI features connect to DeepSeek **only when you ask**. The API key stay
 | **Themes**<br>Olive, night mode, and 30 annual color themes (2000–2027). | **Box marker colors**<br>Presets, custom color, or AI photo pick; actual color bars in Placing and Archive. |
 | **Layout**<br>Compact one-screen view, fit-to-screen grid, hide bottom dock. | **AI assistant**<br>Ask where a sample is; each question uses a fresh Markdown snapshot, including empty boxes. |
 | **AI naming**<br>Read tube names from a camera/gallery photo, preview, then write to selected wells. | **AI color pick**<br>Local dominant color + DeepSeek suggestion, confirmed by you before applying. |
+| **Icebox lock**<br>Locked by default; unlock to move wells freely with overwrite confirmation. | **Sequence tag**<br>Collapsible `序列✅` note with optional search and copy `name：sequence`. |
+| **Add primers**<br>Vendor-agnostic spreadsheet, gallery, or camera import with DeepSeek vision. | **Placement mode**<br>Temporary primer header, progress, overwrite confirmation, multi-undo, then restore the original UI. |
 
 ## A closer look
 
@@ -52,9 +55,9 @@ Chinese interface:
 
 ### Android APK
 
-- **Download:** [Icebox_v1.9.1.apk](https://github.com/megumi-katou-911/Icebox/releases/download/v1.9.1/Icebox_v1.9.1.apk)
+- **Download:** [ICEBOX_v2.0.apk](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk)
 - Package: `com.feng.icebox`
-- Version: `1.9.1` (versionCode 11)
+- Version: `2.0` (versionCode 18)
 - Min Android: 7.0 (API 24)
 - Permission: `INTERNET` only, for optional AI requests.
 
@@ -63,7 +66,7 @@ Open the APK on an Android device and allow installation from unknown sources if
 ### Web app
 
 - **Open:** [megumi-katou-911.github.io/Icebox](https://megumi-katou-911.github.io/Icebox/)
-- Standalone file: [Icebox_v1.9.1.html](https://github.com/megumi-katou-911/Icebox/releases/download/v1.9.1/Icebox_v1.9.1.html)
+- Web file: [ICEBOX_v2.0.html](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.html) + [xlsx.full.min.js](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/xlsx.full.min.js) in the same folder
 
 Or run locally:
 
@@ -109,10 +112,10 @@ cd Icebox
 Output:
 
 ```text
-dist\Icebox_v1.9.1.apk
+dist\ICEBOX_v2.0.apk
 ```
 
-The script copies `Icebox.html` into the Android asset and runs:
+The script copies `Icebox.html` and `xlsx.full.min.js` into the Android asset and runs:
 
 ```text
 aapt2 → javac → d8 → zipalign → apksigner
@@ -135,9 +138,9 @@ Keep the keystore and password backed up. Android uses the signing identity for 
 
 ## Version and compatibility
 
-- Current: **v1.9.1** (versionCode 11)
+- Current: **v2.0** (versionCode 18)
 - Package: `com.feng.icebox`
-- v1.8, v1.9, and v1.9.1 share the same package. Installing v1.9.1 over an earlier build preserves local data.
+- v1.8, v1.9, v1.9.1, and v2.0 share the same package. Installing v2.0 over an earlier build preserves local data. The experimental lab-map build is not part of v2.0.
 - Android normally blocks downgrades. Export important records to PDF before changing versions.
 - AI features are experimental; use your own DeepSeek key and verify results.
 
@@ -145,12 +148,13 @@ Keep the keystore and password backed up. Android uses the signing identity for 
 
 ```text
 Icebox/
-├── Icebox.html                 # single-file app
+├── Icebox.html                 # single-page app (plus xlsx.full.min.js for table import)
+├── xlsx.full.min.js            # SheetJS table parser
 ├── index.html                  # GitHub Pages entry
 ├── android/                    # WebView wrapper
 ├── tools/build.ps1             # APK build
 ├── dist/                       # release assets
-├── docs/                       # screenshots
+├── docs/                       # screenshots and V2.0 presentation
 ├── README.md
 ├── GITHUB.md
 ├── CHANGELOG.md
@@ -173,19 +177,19 @@ MIT. See [LICENSE](LICENSE).
 
 <div align="center">
 
-# Icebox
+# ICEBOX
 
 **离线优先的实验冰盒记录工具。**
 
 逐格记录样品、标签、位置照片和归档历史。
 
-[下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v1.9.1/Icebox_v1.9.1.apk) ·
+[下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk) ·
 [打开网页版](https://megumi-katou-911.github.io/Icebox/) ·
 [功能](#中文功能)
 
 </div>
 
-### 为什么用 Icebox
+### 为什么用 ICEBOX
 
 - **记录快**：点击格子，输入样品名，加标签，继续下一格。
 - **找得到**：跨冰盒搜索名称、坐标、标签和时间范围。
@@ -203,12 +207,14 @@ MIT. See [LICENSE](LICENSE).
 | **主题**<br>橄榄绿、夜间模式、2000–2027 共 30 个年度色主题。 | **冰盒标记色**<br>预设色、自定义、AI 拍照拾色；正在放置/已保存都显示色条。 |
 | **布局**<br>显示优化、自动适应、隐藏底栏。 | **AI 助手**<br>询问样品位置；每次提问使用最新 Markdown 快照，包含空冰盒。 |
 | **AI 命名**<br>拍照/图库读取试管名称，预览后写入选中格。 | **AI 拾色**<br>本地主色 + DeepSeek 推荐色，人工确认后应用。 |
+| **冰盒锁**<br>默认锁定；解锁后拖动格子，覆盖前询问。 | **序列标签**<br>折叠 `序列✅` 笔记，支持搜索开关和复制「名称：序列」。 |
+| **添加引物**<br>不限厂家表格、图库或拍照导入，DeepSeek 识别。 | **放置模式**<br>临时引物顶部栏、进度、覆盖确认、多次撤销，放完恢复原界面。 |
 
 ### 中文快速开始
 
-- [下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v1.9.1/Icebox_v1.9.1.apk)
+- [下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk)
 - [打开网页版](https://megumi-katou-911.github.io/Icebox/)
-- 包名：`com.feng.icebox`；版本：`1.9.1`（versionCode 11）；最低 Android 7.0。
+- 包名：`com.feng.icebox`；版本：`2.0`（versionCode 18）；最低 Android 7.0。
 - 权限：仅 `INTERNET`，用于可选 AI 请求。
 
 从源码构建：
@@ -218,7 +224,7 @@ cd Icebox
 .\tools\build.ps1
 ```
 
-输出：`dist\Icebox_v1.9.1.apk`。
+输出：`dist\ICEBOX_v2.0.apk`。
 
 ### 中文数据与隐私
 

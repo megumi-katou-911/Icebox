@@ -20,3 +20,5 @@ Thumbs.db
 # Local test artifacts
 .tmp/
 *.log
+
+android/assets/www/xlsx.full.min.js

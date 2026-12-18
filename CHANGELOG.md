@@ -1,5 +1,24 @@
 # Changelog
 
+## v2.0 – 2026-12-18
+
+### Added
+
+- ICEBOX V2.0, based on the pure V1.9.1 icebox app; the experimental lab-map/equipment hierarchy is not included.
+- Icebox lock button: locked by default; unlocked wells can be dragged to new coordinates with overwrite confirmation.
+- Sequence special tag: collapsible `序列✅` note, optional sequence search, and copy-as-`name：sequence`.
+- Add-primers flow: file upload (any file type), gallery, and camera; DeepSeek recognition; vendor-agnostic spreadsheet parsing; empty columns omitted; missing TM left empty.
+- Temporary primer placement mode: current primer header, progress/next list, overwrite confirmation, multi-undo, and automatic return to the original V1.9 header.
+- AI setting for thinking effort: Off / Low / High / Max; thinking mode no longer sends `temperature`; `max_tokens` cap removed.
+- Robust JSON parsing, long-image tiling without client compression, and Android file-manager selection for non-image uploads.
+
+### Changed
+
+- App name is **ICEBOX**; APK versionCode 18, versionName 2.0.
+- Kept the existing `icebox-journal-v1` storage key and package `com.feng.icebox`.
+- `xlsx.full.min.js` is required beside the web app for spreadsheet import.
+- Added the V2.0 presentation to `docs/`.
+
 ## v1.9.1 — 2026-12-11
 
 ### Changed

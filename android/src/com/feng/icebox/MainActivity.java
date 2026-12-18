@@ -60,8 +60,8 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
 
     private static final String HOST = "app.local";
-    private static final String START_URL = "https://" + HOST + "/index.html";
-    private static final String DEFAULT_JOB_NAME = "冰盒存物";
+    private static final String START_URL = "https://" + HOST + "/index.html?v=18";
+    private static final String DEFAULT_JOB_NAME = "ICEBOX";
     private static final String PAGE_BG = "#F6F4EB";
     private static final int REQUEST_FILE_CHOOSER = 4107;
 
@@ -97,6 +97,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(background);
 
         web = new WebView(this);
+        web.clearCache(true);
         web.setLayoutParams(new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web.setBackgroundColor(background);
@@ -115,6 +116,7 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setTextZoom(100);
         settings.setDefaultTextEncodingName("utf-8");
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -172,11 +174,30 @@ public class MainActivity extends Activity {
                     }
                 }
 
-                Intent content = new Intent(Intent.ACTION_GET_CONTENT);
+                String[] acceptTypes = params != null ? params.getAcceptTypes() : null;
+                boolean imageOnly = acceptTypes != null && acceptTypes.length > 0;
+                if (imageOnly) {
+                    for (String accept : acceptTypes) {
+                        if (accept == null || accept.trim().isEmpty() || accept.startsWith(".") || !accept.startsWith("image/")) {
+                            imageOnly = false;
+                            break;
+                        }
+                    }
+                }
+                Intent content;
+                if (imageOnly) {
+                    content = new Intent(Intent.ACTION_GET_CONTENT);
+                    content.setType("image/*");
+                } else {
+                    content = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    content.setType("*/*");
+                    if (acceptTypes != null && acceptTypes.length > 0) {
+                        content.putExtra(Intent.EXTRA_MIME_TYPES, acceptTypes);
+                    }
+                }
                 content.addCategory(Intent.CATEGORY_OPENABLE);
                 content.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-                content.setType("image/*");
-                Intent chooser = Intent.createChooser(content, "选择位置照片");
+                Intent chooser = Intent.createChooser(content, "选择文件");
                 try {
                     startActivityForResult(chooser, REQUEST_FILE_CHOOSER);
                     return true;
