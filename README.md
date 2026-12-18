@@ -8,7 +8,7 @@ Record every well, tag, photo, and archive — on your device.
 
 [Download APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk) ·
 [Open web app](https://megumi-katou-911.github.io/Icebox/) ·
-[V2.0 presentation](docs/ICEBOX_功能演示_v2.0.pptx) ·
+[V2.0 presentation](docs/ICEBOX_V2.0_Presentation.pptx) ·
 [Features](#feature-tour) ·
 [Build from source](#build-from-source)
 

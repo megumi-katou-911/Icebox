@@ -49,7 +49,7 @@ Do not commit the APK to the repository. Upload it as a Release asset:
    - `dist/ICEBOX_v2.0.apk`
    - `dist/ICEBOX_v2.0.html`
    - `xlsx.full.min.js`
-   - `docs/ICEBOX_功能演示_v2.0.pptx`
+   - `docs/ICEBOX_V2.0_Presentation.pptx`
 5. Add release notes from `CHANGELOG.md` and publish.
 
 Or with GitHub CLI:
@@ -57,7 +57,7 @@ Or with GitHub CLI:
 ```powershell
 git tag v2.0
 git push origin v2.0
-gh release create v2.0 "dist/ICEBOX_v2.0.apk" "dist/ICEBOX_v2.0.html" "xlsx.full.min.js" "docs/ICEBOX_功能演示_v2.0.pptx" `
+gh release create v2.0 "dist/ICEBOX_v2.0.apk" "dist/ICEBOX_v2.0.html" "xlsx.full.min.js" "docs/ICEBOX_V2.0_Presentation.pptx" `
   --title "ICEBOX v2.0" `
   --notes "Lock, sequence tag, primer import/placement, thinking effort, no max_tokens cap, Android file picker fix."
 ```
