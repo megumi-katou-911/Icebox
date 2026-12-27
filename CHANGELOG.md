@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.1 – 2026-12-27
+
+### Added
+
+- Per-well image label: one 4:3 image per cell, stored as a cell attribute.
+- Live camera capture with a fixed 4:3 frame; gallery images are cropped when oversized and stretched when undersized.
+- Batch naming image-label upload shared by all selected cells; image data is stored once in `box.imageTags` and referenced by cell IDs.
+- PDF export dialog with two checkboxes for sequence and image labels; images are shown complete at a smaller 26 × 19.5 mm size.
+
+### Changed
+
+- Version 2.1 (versionCode 21).
+- Added `CAMERA` permission for live image-label capture.
+- Fixed sequence persistence when reloading from local storage.
+- PDF export now shows both sequence and image-label options in one dialog.
+
 ## v2.0 – 2026-12-18
 
 ### Added

@@ -1,5 +1,6 @@
 package com.feng.icebox;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -7,6 +8,7 @@ import android.content.ClipData;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -19,6 +21,7 @@ import android.print.PrintManager;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.JsResult;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -60,16 +63,18 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
 
     private static final String HOST = "app.local";
-    private static final String START_URL = "https://" + HOST + "/index.html?v=18";
+    private static final String START_URL = "https://" + HOST + "/index.html?v=21";
     private static final String DEFAULT_JOB_NAME = "ICEBOX";
     private static final String PAGE_BG = "#F6F4EB";
     private static final int REQUEST_FILE_CHOOSER = 4107;
+    private static final int REQUEST_CAMERA_PERMISSION = 4108;
 
     private FrameLayout root;
     private WebView web;
     private WebView printView;
     private ValueCallback<Uri[]> pendingFileCallback;
     private Uri cameraCaptureUri;
+    private PermissionRequest pendingPermissionRequest;
     private boolean fallbackUsed = false;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -117,6 +122,7 @@ public class MainActivity extends Activity {
         settings.setTextZoom(100);
         settings.setDefaultTextEncodingName("utf-8");
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        settings.setMediaPlaybackRequiresUserGesture(false);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -207,6 +213,21 @@ public class MainActivity extends Activity {
                     toastText("找不到可用的图片选择器");
                     return false;
                 }
+            }
+
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                            request.grant(request.getResources());
+                        } else {
+                            pendingPermissionRequest = request;
+                            requestPermissions(new String[]{Manifest.permission.CAMERA}, REQUEST_CAMERA_PERMISSION);
+                        }
+                    }
+                });
             }
 
             @Override
@@ -459,6 +480,19 @@ public class MainActivity extends Activity {
     }
 
     /* ================= File chooser ================= */
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (requestCode == REQUEST_CAMERA_PERMISSION && pendingPermissionRequest != null) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                pendingPermissionRequest.grant(pendingPermissionRequest.getResources());
+            } else {
+                pendingPermissionRequest.deny();
+            }
+            pendingPermissionRequest = null;
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == REQUEST_FILE_CHOOSER) {

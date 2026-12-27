@@ -6,7 +6,7 @@
 
 Record every well, tag, photo, and archive — on your device.
 
-[Download APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk) ·
+[Download APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.1/ICEBOX_v2.1.apk) ·
 [Open web app](https://megumi-katou-911.github.io/Icebox/) ·
 [V2.0 presentation](docs/ICEBOX_V2.0_Presentation.pptx) ·
 [Features](#feature-tour) ·
@@ -40,6 +40,7 @@ Optional AI features connect to DeepSeek **only when you ask**. The API key stay
 | **AI naming**<br>Read tube names from a camera/gallery photo, preview, then write to selected wells. | **AI color pick**<br>Local dominant color + DeepSeek suggestion, confirmed by you before applying. |
 | **Icebox lock**<br>Locked by default; unlock to move wells freely with overwrite confirmation. | **Sequence tag**<br>Collapsible `序列✅` note with optional search and copy `name：sequence`. |
 | **Add primers**<br>Vendor-agnostic spreadsheet, gallery, or camera import with DeepSeek vision. | **Placement mode**<br>Temporary primer header, progress, overwrite confirmation, multi-undo, then restore the original UI. |
+| **Image labels**<br>One 4:3 image label per well; live camera frame, gallery crop/stretch, shared batch image. | **PDF options**<br>Choose sequence (purple) and image labels; images stay whole and can be shown or hidden. |
 
 ## A closer look
 
@@ -55,18 +56,18 @@ Chinese interface:
 
 ### Android APK
 
-- **Download:** [ICEBOX_v2.0.apk](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk)
+- **Download:** [ICEBOX_v2.1.apk](https://github.com/megumi-katou-911/Icebox/releases/download/v2.1/ICEBOX_v2.1.apk)
 - Package: `com.feng.icebox`
-- Version: `2.0` (versionCode 18)
+- Version: `2.1` (versionCode 21)
 - Min Android: 7.0 (API 24)
-- Permission: `INTERNET` only, for optional AI requests.
+- Permissions: `INTERNET` for optional AI requests and `CAMERA` for live image-label capture.
 
 Open the APK on an Android device and allow installation from unknown sources if prompted.
 
 ### Web app
 
 - **Open:** [megumi-katou-911.github.io/Icebox](https://megumi-katou-911.github.io/Icebox/)
-- Web file: [ICEBOX_v2.0.html](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.html) + [xlsx.full.min.js](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/xlsx.full.min.js) in the same folder
+- Web file: [ICEBOX_v2.1.html](https://github.com/megumi-katou-911/Icebox/releases/download/v2.1/ICEBOX_v2.1.html) + [xlsx.full.min.js](https://github.com/megumi-katou-911/Icebox/releases/download/v2.1/xlsx.full.min.js) in the same folder
 
 Or run locally:
 
@@ -112,7 +113,7 @@ cd Icebox
 Output:
 
 ```text
-dist\ICEBOX_v2.0.apk
+dist\ICEBOX_v2.1.apk
 ```
 
 The script copies `Icebox.html` and `xlsx.full.min.js` into the Android asset and runs:
@@ -138,9 +139,9 @@ Keep the keystore and password backed up. Android uses the signing identity for 
 
 ## Version and compatibility
 
-- Current: **v2.0** (versionCode 18)
+- Current: **v2.1** (versionCode 21)
 - Package: `com.feng.icebox`
-- v1.8, v1.9, v1.9.1, and v2.0 share the same package. Installing v2.0 over an earlier build preserves local data. The experimental lab-map build is not part of v2.0.
+- v1.8, v1.9, v1.9.1, v2.0, and v2.1 share the same package. Installing v2.1 over an earlier build preserves local data. The experimental lab-map build is not part of v2.0/v2.1.
 - Android normally blocks downgrades. Export important records to PDF before changing versions.
 - AI features are experimental; use your own DeepSeek key and verify results.
 
@@ -183,7 +184,7 @@ MIT. See [LICENSE](LICENSE).
 
 逐格记录样品、标签、位置照片和归档历史。
 
-[下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk) ·
+[下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.1/ICEBOX_v2.1.apk) ·
 [打开网页版](https://megumi-katou-911.github.io/Icebox/) ·
 [功能](#中文功能)
 
@@ -207,15 +208,16 @@ MIT. See [LICENSE](LICENSE).
 | **主题**<br>橄榄绿、夜间模式、2000–2027 共 30 个年度色主题。 | **冰盒标记色**<br>预设色、自定义、AI 拍照拾色；正在放置/已保存都显示色条。 |
 | **布局**<br>显示优化、自动适应、隐藏底栏。 | **AI 助手**<br>询问样品位置；每次提问使用最新 Markdown 快照，包含空冰盒。 |
 | **AI 命名**<br>拍照/图库读取试管名称，预览后写入选中格。 | **AI 拾色**<br>本地主色 + DeepSeek 推荐色，人工确认后应用。 |
+| **图片标签**<br>每格一张 4:3 图片；相机固定框，图库可裁切/拉伸，批量共用一张。 | **PDF 选项**<br>可选择输出紫色序列和图片标签；图片完整显示并可缩小排版。 |
 | **冰盒锁**<br>默认锁定；解锁后拖动格子，覆盖前询问。 | **序列标签**<br>折叠 `序列✅` 笔记，支持搜索开关和复制「名称：序列」。 |
 | **添加引物**<br>不限厂家表格、图库或拍照导入，DeepSeek 识别。 | **放置模式**<br>临时引物顶部栏、进度、覆盖确认、多次撤销，放完恢复原界面。 |
 
 ### 中文快速开始
 
-- [下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.0/ICEBOX_v2.0.apk)
+- [下载 APK](https://github.com/megumi-katou-911/Icebox/releases/download/v2.1/ICEBOX_v2.1.apk)
 - [打开网页版](https://megumi-katou-911.github.io/Icebox/)
-- 包名：`com.feng.icebox`；版本：`2.0`（versionCode 18）；最低 Android 7.0。
-- 权限：仅 `INTERNET`，用于可选 AI 请求。
+- 包名：`com.feng.icebox`；版本：`2.1`（versionCode 21）；最低 Android 7.0。
+- 权限：`INTERNET` 用于可选 AI 请求，`CAMERA` 用于实时拍摄图片标签。
 
 从源码构建：
 
@@ -224,7 +226,7 @@ cd Icebox
 .\tools\build.ps1
 ```
 
-输出：`dist\ICEBOX_v2.0.apk`。
+输出：`dist\ICEBOX_v2.1.apk`。
 
 ### 中文数据与隐私
 

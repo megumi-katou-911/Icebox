@@ -66,7 +66,7 @@ if (-not $KS_ALIAS) { $KS_ALIAS = "icebox" }
 New-Item -ItemType Directory "android\assets\www" -Force | Out-Null
 Copy-Item "Icebox.html" "android\assets\www\index.html" -Force
 Copy-Item "xlsx.full.min.js" "android\assets\www\xlsx.full.min.js" -Force
-Copy-Item "Icebox.html" "dist\ICEBOX_v2.0.html" -Force
+Copy-Item "Icebox.html" "dist\ICEBOX_v2.1.html" -Force
 
 Write-Host "==> clean build dir" -ForegroundColor Cyan
 if (Test-Path "build") { Remove-Item "build" -Recurse -Force }
@@ -165,7 +165,7 @@ if (-not (Test-Path $KS)) {
     if ($LASTEXITCODE -ne 0) { throw "keytool FAILED" }
 }
 
-$OUT_APK = "dist\ICEBOX_v2.0.apk"
+$OUT_APK = "dist\ICEBOX_v2.1.apk"
 Invoke-Step "apksigner" "$BT\apksigner.bat" @(
     "sign",
     "--ks", $KS,

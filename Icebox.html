@@ -3250,6 +3250,23 @@
   }
   .pdf-sample-main{display:flex;align-items:center;flex-wrap:wrap;gap:.8mm 1.3mm;min-width:0;}
   .pdf-sample-name{color:#2b4433;font-size:6.5pt;font-weight:600;line-height:1.35;overflow-wrap:anywhere;}
+  .pdf-sample-sequence{
+    flex:0 0 100%;
+    order:1;
+    color:#7543a6;
+    font-family:var(--font-mono);
+    font-size:5.2pt;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+    padding:.35mm .9mm;
+    border-left:.55mm solid #b58bd0;
+    border-radius:.5mm;
+    background:#f8f3fc;
+  }
+  .pdf-options{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;}
+  .pdf-option{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid rgba(47,96,72,.14);border-radius:9px;background:rgba(248,251,244,.8);font-size:10px;color:var(--ink-soft);}
+  .pdf-option input{width:16px;height:16px;accent-color:#7543a6;}
+  .pdf-sample-image{flex:0 0 100%;order:2;display:block;width:26mm;height:19.5mm;object-fit:contain;border:.22mm solid #d7e5d8;border-radius:.8mm;background:#f6f8f4;}
   .pdf-sample-tag{
     display:inline-block;
     padding:.35mm 1mm;
@@ -3548,6 +3565,31 @@
 .sequence-copy-btn,.primer-copy-btn{height:28px;border:1px solid rgba(47,96,72,.16);border-radius:7px;background:#fff;color:var(--ink-soft);font-size:8px;padding:0 8px;margin-left:5px;}
 .primer-copy-btn{height:23px;font-size:7px;vertical-align:middle;}
 .select-input{width:100%;height:38px;border:1px solid rgba(47,96,72,.18);border-radius:8px;background:#fff;padding:0 9px;font:inherit;color:var(--ink);}
+/* ICEBOX V2 image tags */
+.image-tag-note{margin-top:7px;border:1px solid rgba(47,96,72,.12);border-radius:9px;background:rgba(241,246,235,.45);padding:7px 8px;}
+.image-tag-head{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.image-tag-head .field-label{font-size:8px;color:var(--ink-soft);}
+.image-tag-head .field-label small{display:block;margin-top:1px;font-size:6px;color:var(--muted);}
+.image-tag-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+.image-tag-btn{height:24px;border:1px solid rgba(47,96,72,.16);border-radius:6px;background:#fff;color:var(--ink-soft);font-size:7px;padding:0 7px;}
+.image-tag-btn.is-remove{color:#a14d4d;border-color:rgba(161,77,77,.22);}
+.image-tag-preview{margin-top:6px;border:1px solid rgba(47,96,72,.12);border-radius:7px;overflow:hidden;background:#fff;}
+.image-tag-preview img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;}
+.image-tag-help{font-size:6.5px;color:var(--muted);margin:5px 0 0;line-height:1.45;}
+.batch-image-tag{margin:0 0 10px;background:rgba(248,251,244,.72);}
+.batch-image-tag .image-tag-preview{max-width:220px;}
+.image-tag-camera-card{width:min(560px,calc(100vw - 24px));}
+.image-tag-camera-help{font-size:9px;color:var(--ink-soft);margin:0 0 8px;line-height:1.6;}
+.image-camera-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:60vh;overflow:hidden;border-radius:12px;background:#0d1b14;border:1px solid rgba(47,96,72,.18);}
+.image-camera-stage video{display:block;width:100%;height:100%;object-fit:cover;background:#0d1b14;}
+.image-camera-frame{position:absolute;inset:0;border:2px solid rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(20,50,34,.45);pointer-events:none;}
+.image-camera-frame i{position:absolute;width:24px;height:24px;border-color:#fff;}
+.image-camera-frame i:nth-child(1){left:0;top:0;border-left:3px solid;border-top:3px solid;}
+.image-camera-frame i:nth-child(2){right:0;top:0;border-right:3px solid;border-top:3px solid;}
+.image-camera-frame i:nth-child(3){left:0;bottom:0;border-left:3px solid;border-bottom:3px solid;}
+.image-camera-frame i:nth-child(4){right:0;bottom:0;border-right:3px solid;border-bottom:3px solid;}
+.image-crop-stage{width:100%;border:1px solid rgba(47,96,72,.18);border-radius:12px;overflow:hidden;background:#0d1b14;}
+.image-crop-stage canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:grab;touch-action:none;}
 </style>
 </head>
 <body>
@@ -3585,7 +3627,7 @@
         <span></span><span></span><span class="filled"></span>
       </div>
       <div class="brand-copy">
-        <span class="brand-cn">ICEBOX <small style="font-family:var(--font-mono);font-size:7px;color:var(--muted);letter-spacing:.08em">V2.0</small></span>
+        <span class="brand-cn">ICEBOX <small style="font-family:var(--font-mono);font-size:7px;color:var(--muted);letter-spacing:.08em">V2.1</small></span>
         <span class="brand-en">LAB SAMPLE LEDGER · LOCAL ONLY</span>
       </div>
     </div>
@@ -3894,6 +3936,19 @@
         <textarea id="cellSequenceInput" rows="3" placeholder="输入 DNA/RNA 序列，长度不限"></textarea>
       </div>
     </div>
+    <div class="image-tag-note" id="cellImageTagSection">
+      <div class="image-tag-head">
+        <span class="field-label">图片标签 <small>4:3 · 1280×960</small></span>
+        <div class="image-tag-actions">
+          <button type="button" class="image-tag-btn" id="cellImageTagCamera">拍照</button>
+          <button type="button" class="image-tag-btn" id="cellImageTagGallery">图库</button>
+          <button type="button" class="image-tag-btn is-remove" id="cellImageTagRemove" hidden>移除</button>
+        </div>
+      </div>
+      <div class="image-tag-preview" id="cellImageTagPreview" hidden>
+        <img id="cellImageTagPreviewImg" alt="格子图片标签">
+      </div>
+    </div>
 
     <div class="tags-section">
       <div class="section-inline-head"><label for="tagInput">自定义标签</label><span>例如：质粒、OD：1.89</span></div>
@@ -4005,6 +4060,21 @@
       <div class="batch-token-list" id="batchTokenList"></div>
       <div class="batch-token-preview" id="batchTokenPreview"></div>
       <p class="batch-token-example">例如 SampleA1：选 A → SampleB1；选 1 → SampleA2。Z 之后为 AA。</p>
+    </div>
+
+    <div class="image-tag-note batch-image-tag" id="batchImageTagSection">
+      <div class="image-tag-head">
+        <span class="field-label">图片标签 <small>所有选中格共用一张 · 4:3</small></span>
+        <div class="image-tag-actions">
+          <button type="button" class="image-tag-btn" id="batchImageTagCamera">拍照</button>
+          <button type="button" class="image-tag-btn" id="batchImageTagGallery">图库</button>
+          <button type="button" class="image-tag-btn is-remove" id="batchImageTagRemove" hidden>移除</button>
+        </div>
+      </div>
+      <div class="image-tag-preview" id="batchImageTagPreview" hidden>
+        <img id="batchImageTagPreviewImg" alt="共用图片标签">
+      </div>
+      <p class="image-tag-help">这是格子的图片标签，和上方 AI 命名识别名称的图片完全分开。</p>
     </div>
 
     <div class="batch-preview" id="batchPreview"></div>
@@ -4194,7 +4264,7 @@
     </div>
     <div class="pdf-tip">
       <svg class="ico" aria-hidden="true"><use href="#i-grid"></use></svg>
-      <span>每页包含坐标图与样品清单；格内显示样品名称、标签和圆圈，内容过多时自动分页。清单按竖列字母优先排序。</span>
+      <span>每页包含坐标图与样品清单；格内显示样品名称、标签和圆圈，内容过多时自动分页。清单按竖列字母优先排序；可选择导出紫色序列和图片标签。</span>
     </div>
     <div class="pdf-preview" id="pdfPreview"></div>
     <p class="print-hint">在打开的打印窗口中选择「另存为 PDF」即可保存。</p>
@@ -4203,6 +4273,57 @@
       <button type="button" class="btn-primary" id="printPdfBtn">
         <svg class="ico" aria-hidden="true"><use href="#i-print"></use></svg>打印 / 另存为 PDF
       </button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="pdfSequenceDialog" aria-labelledby="pdfSequenceTitle">
+  <div class="dialog-card confirm-card">
+    <div class="confirm-symbol" style="background:#f3ecfa;color:#7543a6">≡</div>
+    <h2 id="pdfSequenceTitle">导出 PDF 选项</h2>
+    <p>选择要在 PDF 中输出的格子属性：</p>
+    <div class="pdf-options">
+      <label class="pdf-option"><input type="checkbox" id="pdfIncludeSequence"><span>导出序列（紫色）</span></label>
+      <label class="pdf-option"><input type="checkbox" id="pdfIncludeImageLabels"><span>导出图片标签</span></label>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" id="pdfOptionsCancel">取消</button>
+      <button type="button" class="btn-primary" id="pdfOptionsConfirm">生成 PDF</button>
+    </div>
+  </div>
+</dialog>
+
+<input type="file" id="imageTagGalleryInput" accept="image/*" hidden>
+
+<dialog class="dialog" id="imageTagCameraDialog" aria-labelledby="imageTagCameraTitle">
+  <div class="dialog-card image-tag-camera-card">
+    <div class="dialog-top">
+      <div><p class="dialog-eyebrow">IMAGE LABEL</p><h2 id="imageTagCameraTitle">拍摄图片标签</h2></div>
+      <button type="button" class="dialog-close" id="imageTagCameraCancel" aria-label="关闭相机">×</button>
+    </div>
+    <p class="image-tag-camera-help">将标签放在固定框内，拍摄范围固定为 4:3 横向。</p>
+    <div class="image-camera-stage">
+      <video id="imageTagCameraVideo" autoplay playsinline muted></video>
+      <div class="image-camera-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" id="imageTagCameraCancelBtn">取消</button>
+      <button type="button" class="btn-primary" id="imageTagCameraShot">拍摄</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="imageTagCropDialog" aria-labelledby="imageTagCropTitle">
+  <div class="dialog-card image-tag-camera-card">
+    <div class="dialog-top">
+      <div><p class="dialog-eyebrow">CROP 4:3</p><h2 id="imageTagCropTitle">裁切图片标签</h2></div>
+      <button type="button" class="dialog-close" id="imageTagCropCancel" aria-label="关闭裁切">×</button>
+    </div>
+    <p class="image-tag-camera-help">图片较大，请拖动图片调整 4:3 裁切范围。</p>
+    <div class="image-crop-stage"><canvas id="imageTagCropCanvas" width="480" height="360"></canvas></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" id="imageTagCropCancelBtn">取消</button>
+      <button type="button" class="btn-primary" id="imageTagCropConfirm">确认裁切</button>
     </div>
   </div>
 </dialog>
@@ -4409,6 +4530,17 @@ const UI_EN = {
   "完成后，点击": "When done, click",
   "实际色条会显示在名称旁和已保存卡片上": "The actual color bar appears next to the name and on saved cards",
   "导出 PDF": "Export PDF",
+  "是否导出序列？": "Include primer sequences?",
+  "导出 PDF 时，是否在样品名称下方显示引物序列？序列会以紫色单独显示，不与绿色标签混在一起。": "Show primer sequences below each sample name in the PDF? Sequences appear separately in purple, not mixed with green tags.",
+  "不导出序列": "Without sequences",
+  "导出序列": "Include sequences",
+  "导出 PDF 选项": "PDF export options",
+  "选择要在 PDF 中输出的格子属性：": "Choose which well attributes to include in the PDF:",
+  "导出序列（紫色）": "Include sequences (purple)",
+  "导出图片标签": "Include image labels",
+  "生成 PDF": "Generate PDF",
+  "序列": "Sequence",
+  "样品名称 / 序列 / 标签": "Sample / sequence / tags",
   "尚未放置": "Not placed",
   "尚未添加": "Not added",
   "尚未编辑": "Not edited",
@@ -4974,6 +5106,16 @@ const ui = {
   confirmResult: false,
   pdfPages: [],
   pdfScale: 1,
+  pdfBoxId: null,
+  pdfIncludeSequence: false,
+  pdfIncludeImageLabels: false,
+  pendingImageTagId: '',
+  pendingImageTagData: '',
+  batchImageTagData: '',
+  imageTagPickerTarget: null,
+  imageTagCameraCallback: null,
+  imageTagCameraStream: null,
+  imageTagCrop: null,
   flashCell: null,
   searchTimer: null,
   localizing: false
@@ -5107,7 +5249,7 @@ function photosForBox(box) {
 
 function isCellOccupied(cell) {
   if (!cell || typeof cell !== 'object') return false;
-  return Boolean(String(cell.customName ?? '').trim()) || (Array.isArray(cell.labels) && cell.labels.length > 0) || Boolean(String(cell.sequence || '').trim());
+  return Boolean(String(cell.customName ?? '').trim()) || (Array.isArray(cell.labels) && cell.labels.length > 0) || Boolean(String(cell.sequence || '').trim()) || Boolean(String(cell.imageTagId || '').trim());
 }
 
 function cellDisplayName(box, row, col) {
@@ -5178,10 +5320,14 @@ function normalizeLoadedCell(rawCell) {
   if (!rawCell || typeof rawCell !== 'object') return null;
   const customName = String(rawCell.customName ?? rawCell.name ?? '').trim().slice(0, MAX_SAMPLE_NAME);
   const labels = normalizeLabels(rawCell.labels);
-  if (!customName && !labels.length) return null;
+  const sequence = String(rawCell.sequence ?? '').trim();
+  const imageTagId = String(rawCell.imageTagId ?? '').trim();
+  if (!customName && !labels.length && !sequence && !imageTagId) return null;
   return {
     customName,
     labels,
+    sequence,
+    imageTagId,
     editedAt: Number.isFinite(Number(rawCell.editedAt)) ? Number(rawCell.editedAt) : null
   };
 }
@@ -5285,6 +5431,11 @@ function loadState() {
     if (usedIds.has(id)) id = uid();
     usedIds.add(id);
 
+    const imageTags = {};
+    const rawImageTags = rawBox.imageTags && typeof rawBox.imageTags === 'object' ? rawBox.imageTags : {};
+    for (const [tagId, data] of Object.entries(rawImageTags)) {
+      if (typeof tagId === 'string' && typeof data === 'string' && data.startsWith('data:image/')) imageTags[tagId] = data;
+    }
     const cells = {};
     if (rawBox.cells && typeof rawBox.cells === 'object') {
       for (const [key, rawCell] of Object.entries(rawBox.cells)) {
@@ -5298,6 +5449,9 @@ function loadState() {
       }
     }
 
+    for (const cell of Object.values(cells)) {
+      if (cell.imageTagId && !imageTags[cell.imageTagId]) cell.imageTagId = '';
+    }
     const createdAt = Number.isFinite(Number(rawBox.createdAt)) ? Number(rawBox.createdAt) : Date.now();
     const savedAt = Number.isFinite(Number(rawBox.savedAt)) ? Number(rawBox.savedAt) : null;
 
@@ -5311,6 +5465,7 @@ function loadState() {
       favorite: Boolean(rawBox.favorite),
       color: normalizeBoxColor(rawBox.color),
       cells,
+      imageTags,
       photos: normalizePhotoList(rawBox.photos, rawBox.photo)
     });
   }
@@ -6647,6 +6802,8 @@ function openCellDialog(boxId, row, col) {
   ui.activeCell = { boxId, row, col };
   ui.pendingTags = Array.isArray(cell?.labels) ? [...cell.labels] : [];
   ui.pendingSequence = String(cell?.sequence || '');
+  ui.pendingImageTagId = String(cell?.imageTagId || '');
+  ui.pendingImageTagData = '';
 
   const coordinate = $id('cellCoordinate');
   const position = $id('cellPosition');
@@ -6671,6 +6828,7 @@ function openCellDialog(boxId, row, col) {
   }
 
   refreshStagedTagUI();
+  renderCellImageTagUI();
 
   const tagInput = $id('tagInput');
   if (tagInput) tagInput.value = '';
@@ -6799,8 +6957,23 @@ function clearStagedCell() {
   const tagInput = $id('tagInput');
   if (tagInput) tagInput.value = '';
   ui.pendingTags = [];
+  ui.pendingSequence = '';
+  ui.pendingImageTagId = '';
+  ui.pendingImageTagData = '';
   refreshStagedTagUI();
+  renderCellImageTagUI();
   if (nameInput) nameInput.focus();
+}
+
+function pruneImageTags(box) {
+  if (!box || !box.imageTags) return;
+  const used = new Set();
+  for (const cell of Object.values(box.cells || {})) {
+    if (cell?.imageTagId) used.add(cell.imageTagId);
+  }
+  for (const id of Object.keys(box.imageTags)) {
+    if (!used.has(id)) delete box.imageTags[id];
+  }
 }
 
 function labelsEqual(a, b) {
@@ -6826,11 +6999,14 @@ function handleCellSave(event) {
   const name = nameInput.value.trim().slice(0, MAX_SAMPLE_NAME);
   const labels = normalizeLabels(ui.pendingTags);
   const sequence = String(ui.pendingSequence || '').trim();
-  const occupied = Boolean(name) || labels.length > 0 || Boolean(sequence);
+  const imageTagId = String(ui.pendingImageTagId || '').trim();
+  const imageTagData = imageTagId ? (ui.pendingImageTagData || box.imageTags?.[imageTagId] || '') : '';
+  const occupied = Boolean(name) || labels.length > 0 || Boolean(sequence) || Boolean(imageTagId && imageTagData);
   const sameContent = Boolean(oldCell)
     && String(oldCell.customName ?? '') === name
     && labelsEqual(Array.isArray(oldCell.labels) ? oldCell.labels : [], labels)
-    && String(oldCell.sequence || '') === sequence;
+    && String(oldCell.sequence || '') === sequence
+    && String(oldCell.imageTagId || '') === imageTagId;
   let changed = false;
 
   if (!occupied) {
@@ -6839,12 +7015,17 @@ function handleCellSave(event) {
       changed = true;
     }
   } else {
+    if (imageTagId && imageTagData) {
+      if (!box.imageTags) box.imageTags = {};
+      box.imageTags[imageTagId] = imageTagData;
+    }
     const editedAt = oldCell && sameContent
       ? (oldCell.editedAt || Date.now())
       : Date.now();
-    box.cells[key] = { customName: name, labels, editedAt, sequence };
+    box.cells[key] = { customName: name, labels, editedAt, sequence, imageTagId: imageTagId && imageTagData ? imageTagId : '' };
     changed = !sameContent || !oldCell?.editedAt;
   }
+  pruneImageTags(box);
 
   if (changed) {
     schedulePersist();
@@ -7181,6 +7362,7 @@ async function confirmBatchDelete(selection) {
   keys.forEach((key) => {
     delete box.cells[key];
   });
+  pruneImageTags(box);
   flushPersist(true);
   setBatchDeleteMode(false);
   renderView();
@@ -7517,6 +7699,235 @@ async function compressImageFile(file, maxDimension = 1400, quality = 0.82) {
   return canvas.toDataURL('image/jpeg', quality);
 }
 
+
+/* =========================================================
+   Image labels (4:3 cell attribute)
+   ========================================================= */
+const IMAGE_TAG_WIDTH = 1280;
+const IMAGE_TAG_HEIGHT = 960;
+
+function newImageTagId() {
+  return `img-${uid()}`;
+}
+
+function renderImageTagFromImage(image, sx, sy, sw, sh) {
+  const canvas = document.createElement('canvas');
+  canvas.width = IMAGE_TAG_WIDTH;
+  canvas.height = IMAGE_TAG_HEIGHT;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('无法处理图片');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, IMAGE_TAG_WIDTH, IMAGE_TAG_HEIGHT);
+  ctx.drawImage(image, sx, sy, sw, sh, 0, 0, IMAGE_TAG_WIDTH, IMAGE_TAG_HEIGHT);
+  return canvas.toDataURL('image/jpeg', 0.92);
+}
+
+function renderImageTagStretch(image) {
+  const w = image.naturalWidth || image.width || 1;
+  const h = image.naturalHeight || image.height || 1;
+  return renderImageTagFromImage(image, 0, 0, w, h);
+}
+
+function drawImageTagCrop() {
+  const state = ui.imageTagCrop;
+  if (!state) return;
+  const canvas = $id('imageTagCropCanvas');
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0d1b14';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const dw = state.w * state.scale;
+  const dh = state.h * state.scale;
+  ctx.drawImage(state.image, state.x, state.y, dw, dh);
+  state.dw = dw;
+  state.dh = dh;
+}
+
+function clampImageTagCrop(state) {
+  state.x = Math.min(0, Math.max(480 - state.w * state.scale, state.x));
+  state.y = Math.min(0, Math.max(360 - state.h * state.scale, state.y));
+}
+
+function openImageTagCrop(image) {
+  return new Promise((resolve) => {
+    const canvas = $id('imageTagCropCanvas');
+    const dialog = $id('imageTagCropDialog');
+    if (!canvas || !dialog) { resolve(null); return; }
+    const w = image.naturalWidth || image.width || 1;
+    const h = image.naturalHeight || image.height || 1;
+    const scale = Math.max(480 / w, 360 / h);
+    const state = {
+      image, w, h, scale,
+      x: (480 - w * scale) / 2,
+      y: (360 - h * scale) / 2,
+      resolve,
+      settled: false,
+      drag: null,
+      dw: w * scale,
+      dh: h * scale
+    };
+    ui.imageTagCrop = state;
+    clampImageTagCrop(state);
+    drawImageTagCrop();
+    if (!dialog.open) dialog.showModal();
+  });
+}
+
+function settleImageTagCrop(data) {
+  const state = ui.imageTagCrop;
+  if (!state || state.settled) return;
+  state.settled = true;
+  ui.imageTagCrop = null;
+  $id('imageTagCropDialog')?.close();
+  state.resolve(data);
+}
+
+function confirmImageTagCrop() {
+  const state = ui.imageTagCrop;
+  if (!state) return;
+  try {
+    const sx = -state.x / state.scale;
+    const sy = -state.y / state.scale;
+    const sw = 480 / state.scale;
+    const sh = 360 / state.scale;
+    settleImageTagCrop(renderImageTagFromImage(state.image, sx, sy, sw, sh));
+  } catch (error) {
+    toast('图片裁切失败：' + error.message, 'error');
+    settleImageTagCrop(null);
+  }
+}
+
+function cancelImageTagCrop() {
+  settleImageTagCrop(null);
+}
+
+function stopImageTagCamera() {
+  const stream = ui.imageTagCameraStream;
+  ui.imageTagCameraStream = null;
+  if (stream) {
+    try { stream.getTracks().forEach((track) => track.stop()); } catch (error) { /* ignore */ }
+  }
+  const video = $id('imageTagCameraVideo');
+  if (video) video.srcObject = null;
+}
+
+function closeImageTagCamera() {
+  stopImageTagCamera();
+  ui.imageTagCameraCallback = null;
+  const dialog = $id('imageTagCameraDialog');
+  if (dialog?.open) dialog.close();
+}
+
+async function openImageTagCamera(callback) {
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+    toast('当前环境不支持实时相机，请使用图库上传', 'error');
+    return;
+  }
+  ui.imageTagCameraCallback = callback;
+  const dialog = $id('imageTagCameraDialog');
+  if (!dialog) return;
+  dialog.showModal();
+  try {
+    stopImageTagCamera();
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } }
+    });
+    ui.imageTagCameraStream = stream;
+    const video = $id('imageTagCameraVideo');
+    if (!video) throw new Error('相机预览不可用');
+    video.srcObject = stream;
+    await video.play();
+  } catch (error) {
+    closeImageTagCamera();
+    toast('无法打开相机：' + (error?.message || '请检查相机权限'), 'error');
+  }
+}
+
+function captureImageTagCamera() {
+  const video = $id('imageTagCameraVideo');
+  if (!video || !video.videoWidth || !video.videoHeight) {
+    toast('相机画面尚未准备好', 'error');
+    return;
+  }
+  try {
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    const targetRatio = IMAGE_TAG_WIDTH / IMAGE_TAG_HEIGHT;
+    let sw = vw;
+    let sh = vw / targetRatio;
+    if (sh > vh) { sh = vh; sw = vh * targetRatio; }
+    const sx = (vw - sw) / 2;
+    const sy = (vh - sh) / 2;
+    const data = renderImageTagFromImage(video, sx, sy, sw, sh);
+    const callback = ui.imageTagCameraCallback;
+    closeImageTagCamera();
+    if (typeof callback === 'function') callback(data);
+  } catch (error) {
+    toast('拍摄失败：' + error.message, 'error');
+  }
+}
+
+async function normalizeImageTagFile(file) {
+  const source = await readFileDataUrl(file);
+  const image = await loadImage(source);
+  const w = image.naturalWidth || image.width || 1;
+  const h = image.naturalHeight || image.height || 1;
+  if (w > IMAGE_TAG_WIDTH || h > IMAGE_TAG_HEIGHT) {
+    return openImageTagCrop(image);
+  }
+  return renderImageTagStretch(image);
+}
+
+function renderCellImageTagUI() {
+  const box = ui.activeCell ? findBox(ui.activeCell.boxId) : null;
+  const id = ui.pendingImageTagId;
+  const data = ui.pendingImageTagData || (id ? box?.imageTags?.[id] || '' : '');
+  const preview = $id('cellImageTagPreview');
+  const img = $id('cellImageTagPreviewImg');
+  const remove = $id('cellImageTagRemove');
+  if (img) img.src = data || '';
+  if (preview) preview.hidden = !data;
+  if (remove) remove.hidden = !data;
+}
+
+function renderBatchImageTagUI() {
+  const data = ui.batchImageTagData || '';
+  const preview = $id('batchImageTagPreview');
+  const img = $id('batchImageTagPreviewImg');
+  const remove = $id('batchImageTagRemove');
+  if (img) img.src = data;
+  if (preview) preview.hidden = !data;
+  if (remove) remove.hidden = !data;
+}
+
+function applyCellImageTagData(data) {
+  if (!data) return;
+  ui.pendingImageTagId = newImageTagId();
+  ui.pendingImageTagData = data;
+  renderCellImageTagUI();
+}
+
+function applyBatchImageTagData(data) {
+  if (!data) return;
+  ui.batchImageTagData = data;
+  renderBatchImageTagUI();
+  refreshBatchDialog();
+}
+
+function removeCellImageTagData() {
+  ui.pendingImageTagId = '';
+  ui.pendingImageTagData = '';
+  renderCellImageTagUI();
+}
+
+function removeBatchImageTagData() {
+  ui.batchImageTagData = '';
+  renderBatchImageTagUI();
+  refreshBatchDialog();
+}
+
 function parseAiNameList(text) {
   let source = String(text || '').trim();
   source = source.replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
@@ -7629,7 +8040,9 @@ function openBatchDialog(selection) {
   flushPersist(false);
   ui.batchTags = [];
   ui.batchToken = null;
+  ui.batchImageTagData = '';
   resetBatchAiUi();
+  renderBatchImageTagUI();
   ui.batchSelection = selection;
   const cells = orderedBatchCells(selection);
   const firstTarget = cells.find((cell) => !isCellOccupied(box.cells?.[cell.key])) || cells[0] || null;
@@ -7694,6 +8107,8 @@ function refreshBatchDialog() {
   const base = String($id('batchNameInput')?.value ?? '').trim();
   const overwrite = Boolean($id('batchOverwrite')?.checked);
   const aiActive = Boolean(ui.batchAiNames);
+  const imageReady = Boolean(ui.batchImageTagData);
+  renderBatchImageTagUI();
   const stats = batchStats(box, selection);
   const allCells = orderedBatchCells(selection, order);
   const eligible = allCells.filter((cell) => overwrite || !isCellOccupied(box.cells?.[cell.key]));
@@ -7765,7 +8180,7 @@ function refreshBatchDialog() {
     if (!eligible.length) {
       previewHost.innerHTML = `<div class="batch-preview-head"><strong>没有可写入的格子</strong><span>0 格</span></div>
         <div class="batch-preview-empty">所选格子都已有内容。勾选下方「覆盖已存在内容的格子」后可批量写入。</div>`;
-    } else if (mode === 'sequence' && !token && !aiActive) {
+    } else if (mode === 'sequence' && !token && !aiActive && !imageReady) {
       previewHost.innerHTML = `<div class="batch-preview-head"><strong>等待选择递增字符</strong><span>${eligible.length} 格</span></div>
         <div class="batch-preview-empty">请先输入包含字母或数字的名称，再选择要递增的字符；也可以切换为「统一名称」。</div>`;
     } else {
@@ -7786,7 +8201,8 @@ function refreshBatchDialog() {
         : '';
       previewHost.innerHTML = `<div class="batch-preview-head"><strong>${aiActive ? 'AI 命名预览' : '命名预览'}</strong><span>${eligible.length} 格${skipped ? ` · 跳过 ${skipped}` : ''}</span></div>
         <div class="batch-preview-list">${rows}${more}</div>
-        ${tags.length ? `<div class="batch-preview-tags">标签：${escapeHtml(tags.join('、'))} · 将复制到每个写入的格子</div>` : ''}`;
+        ${tags.length ? `<div class="batch-preview-tags">标签：${escapeHtml(tags.join('、'))} · 将复制到每个写入的格子</div>` : ''}
+        ${imageReady ? '<div class="batch-preview-tags" style="color:#7543a6;border-top-color:#e5d6f1">图片标签：所有选中格共用一张，只保存一份</div>' : ''}`;
     }
   }
 
@@ -7797,7 +8213,7 @@ function refreshBatchDialog() {
       : mode === 'same'
         ? (Boolean(base) || tags.length > 0)
         : Boolean(token);
-    $id('batchApplyBtn').disabled = !eligible.length || !nameReady;
+    $id('batchApplyBtn').disabled = !eligible.length || !(nameReady || imageReady);
   }
 }
 
@@ -7813,15 +8229,18 @@ function handleBatchSubmit(event) {
   const overwrite = Boolean($id('batchOverwrite')?.checked);
   const token = mode === 'sequence' ? ensureBatchToken(batchNameTokens(base)) : null;
   const aiActive = Boolean(ui.batchAiNames);
+  const sharedImageData = ui.batchImageTagData || '';
+  const hasNameData = aiActive || Boolean(base) || tags.length > 0 || (mode === 'sequence' && Boolean(token));
+  const imageOnly = Boolean(sharedImageData) && !hasNameData;
   const error = $id('batchError');
-  if (!aiActive && mode === 'same' && !base && !tags.length) {
+  if (!imageOnly && !aiActive && mode === 'same' && !base && !tags.length) {
     if (error) {
       error.textContent = '请输入名称，或至少添加一个标签。';
       error.hidden = false;
     }
     return;
   }
-  if (!aiActive && mode === 'sequence' && !token) {
+  if (!imageOnly && !aiActive && mode === 'sequence' && !token) {
     if (error) {
       error.textContent = '请在名称中选择一个要递增的字母或数字；也可以切换为「统一名称」。';
       error.hidden = false;
@@ -7829,31 +8248,46 @@ function handleBatchSubmit(event) {
     return;
   }
   const allCells = orderedBatchCells(selection, order);
+  const imageTagId = sharedImageData ? newImageTagId() : '';
+  if (imageTagId) {
+    if (!box.imageTags) box.imageTags = {};
+    box.imageTags[imageTagId] = sharedImageData;
+  }
   const changed = [];
   let skipped = 0;
   let sequence = 0;
   for (const cell of allCells) {
     const oldCell = box.cells?.[cell.key] || null;
-    if (isCellOccupied(oldCell) && !overwrite) {
+    const eligibleForName = overwrite || !isCellOccupied(oldCell);
+    if (!eligibleForName && !sharedImageData) {
       skipped += 1;
       continue;
     }
-    const generated = (aiActive
-      ? (ui.batchAiNames[cell.key] || '')
-      : mode === 'same'
-        ? base
-        : batchSequenceName(base, token, sequence)).trim().slice(0, MAX_SAMPLE_NAME);
-    const nextLabels = normalizeLabels([
-      ...(Array.isArray(oldCell?.labels) ? oldCell.labels : []),
-      ...tags
-    ]);
-    if (!generated && !nextLabels.length) {
+    let generated = String(oldCell?.customName ?? '');
+    let nextLabels = Array.isArray(oldCell?.labels) ? [...oldCell.labels] : [];
+    let nextSequence = String(oldCell?.sequence ?? '');
+    if (eligibleForName && hasNameData) {
+      generated = (aiActive
+        ? (ui.batchAiNames[cell.key] || '')
+        : mode === 'same'
+          ? base
+          : batchSequenceName(base, token, sequence)).trim().slice(0, MAX_SAMPLE_NAME);
+      nextLabels = normalizeLabels([...nextLabels, ...tags]);
+    }
+    const nextImageId = imageTagId || String(oldCell?.imageTagId ?? '');
+    if (!generated && !nextLabels.length && !nextSequence && !nextImageId) {
       skipped += 1;
       continue;
     }
-    box.cells[cell.key] = { customName: generated, labels: nextLabels, editedAt: Date.now() };
+    box.cells[cell.key] = {
+      customName: generated,
+      labels: nextLabels,
+      sequence: nextSequence,
+      imageTagId: nextImageId,
+      editedAt: Date.now()
+    };
     changed.push(cell);
-    sequence += 1;
+    if (eligibleForName) sequence += 1;
   }
   if (!changed.length) {
     if (error) {
@@ -7862,6 +8296,7 @@ function handleBatchSubmit(event) {
     }
     return;
   }
+  pruneImageTags(box);
   clearBatchSelection();
   for (const cell of changed) refreshCellButton(box, cell.row, cell.col);
   updateFilledCounters(box);
@@ -7869,8 +8304,10 @@ function handleBatchSubmit(event) {
   $id('batchDialog')?.close();
   const suffix = skipped ? `，跳过 ${skipped} 格已有内容` : '';
   const tagSuffix = tags.length ? `；${tags.length} 个标签已复制` : '';
+  const imageSuffix = imageTagId ? '；图片标签已共用保存 1 份' : '';
   ui.batchAiNames = null;
-  toast(`已批量写入 ${changed.length} 格${suffix}${tagSuffix}。`);
+  ui.batchImageTagData = '';
+  toast(`已批量写入 ${changed.length} 格${suffix}${tagSuffix}${imageSuffix}。`);
   resetBatchAiUi();
 }
 
@@ -7941,6 +8378,7 @@ function handleCreateSubmit(event) {
     favorite: false,
     color: '',
     cells: {},
+    imageTags: {},
     photos: []
   };
 
@@ -8672,7 +9110,10 @@ function pdfSampleHeight(cell) {
   const labels = Array.isArray(cell.labels) ? cell.labels : [];
   const text = `${cell.displayName}${labels.length ? ` 标签：${labels.join('、')}` : ''}`;
   const lines = Math.max(1, Math.ceil(pdfTextUnits(text) / 82));
-  return Math.max(6.1, 2.7 + lines * 3.3);
+  const seq = String(cell.sequence ?? '').trim();
+  const seqLines = ui.pdfIncludeSequence && seq ? Math.max(1, Math.ceil(pdfTextUnits(seq) / 82)) : 0;
+  const imageHeight = ui.pdfIncludeImageLabels && cell.imageData ? 20.5 : 0;
+  return Math.max(6.1, 2.7 + lines * 3.3 + seqLines * 3.3 + imageHeight);
 }
 
 function pdfDetailsHeight(samples) {
@@ -8704,6 +9145,8 @@ function occupiedCellsInRows(box, startRow, endRow) {
         coord: coordinateFor(row, col),
         displayName: String(cell.customName ?? '').trim() || coordinateFor(row, col),
         labels: normalizeLabels(cell.labels),
+        sequence: String(cell.sequence ?? '').trim(),
+        imageData: String(box.imageTags?.[cell.imageTagId] || '').trim(),
         editedAt: Number.isFinite(Number(cell.editedAt)) ? Number(cell.editedAt) : null
       });
     }
@@ -8835,7 +9278,7 @@ function pdfSamplesHtml(samples) {
   const head = `
     <div class="pdf-sample-head">
       <span>坐标</span>
-      <span>样品名称 / 标签</span>
+      <span>${ui.pdfIncludeSequence || ui.pdfIncludeImageLabels ? [ '样品名称', ui.pdfIncludeSequence ? '序列' : '', ui.pdfIncludeImageLabels ? '图片' : '', '标签' ].filter(Boolean).join(' / ') : '样品名称 / 标签'}</span>
       <span style="text-align:right">编辑时间</span>
     </div>`;
   const rows = samples.map((cell) => `
@@ -8843,6 +9286,8 @@ function pdfSamplesHtml(samples) {
       <span class="pdf-sample-coord">${escapeHtml(cell.coord)}</span>
       <div class="pdf-sample-main">
         <span class="pdf-sample-name">${escapeHtml(cell.displayName)}</span>
+        ${ui.pdfIncludeSequence && cell.sequence ? `<span class="pdf-sample-sequence">序列：${escapeHtml(cell.sequence)}</span>` : ''}
+        ${ui.pdfIncludeImageLabels && cell.imageData ? `<img class="pdf-sample-image" src="${escapeAttr(cell.imageData)}" alt="图片标签">` : ''}
         ${cell.labels.map((label) => `<span class="pdf-sample-tag">${escapeHtml(label)}</span>`).join('')}
       </div>
       <span class="pdf-sample-time">${escapeHtml(formatDateTime(cell.editedAt))}</span>
@@ -8964,6 +9409,26 @@ function openPdfDialog() {
   const box = getActiveBox();
   if (!box) return;
   flushPersist(false);
+  ui.pdfBoxId = box.id;
+  const hasSequence = Object.values(box.cells || {}).some((cell) => Boolean(String(cell.sequence || '').trim()));
+  const hasImages = Object.values(box.cells || {}).some((cell) => Boolean(cell.imageTagId && box.imageTags?.[cell.imageTagId]));
+  const seqBox = $id('pdfIncludeSequence');
+  const imgBox = $id('pdfIncludeImageLabels');
+  if (seqBox) { seqBox.checked = hasSequence; seqBox.disabled = !hasSequence; }
+  if (imgBox) { imgBox.checked = hasImages; imgBox.disabled = !hasImages; }
+  const prompt = $id('pdfSequenceDialog');
+  if (prompt) {
+    if (!prompt.open) prompt.showModal();
+    return;
+  }
+  openPdfPreview(false, false);
+}
+
+function openPdfPreview(includeSequence, includeImageLabels) {
+  const box = findBox(ui.pdfBoxId) || getActiveBox();
+  if (!box) return;
+  ui.pdfIncludeSequence = Boolean(includeSequence);
+  ui.pdfIncludeImageLabels = Boolean(includeImageLabels);
   const validated = buildValidatedPdfPages(box);
   const pages = validated.pages;
   ui.pdfPages = pages;
@@ -8974,7 +9439,7 @@ function openPdfDialog() {
   const preview = $id('pdfPreview');
   if (summaryTitle) summaryTitle.textContent = displayBoxName(box);
   if (summaryMeta) {
-    summaryMeta.textContent = `${box.rows} 行 × ${box.cols} 列 · ${countFilled(box)} 个样品 · 创建于 ${formatDateTime(box.createdAt)}`;
+    summaryMeta.textContent = `${box.rows} 行 × ${box.cols} 列 · ${countFilled(box)} 个样品${ui.pdfIncludeSequence ? ' · 含序列' : ''}${ui.pdfIncludeImageLabels ? ' · 含图片标签' : ''} · 创建于 ${formatDateTime(box.createdAt)}`;
   }
   if (pageCount) pageCount.textContent = `${pages.length} 页 A4`;
   if (preview) {
@@ -9515,6 +9980,8 @@ function bindEvents() {
   cellDialog?.addEventListener('close', () => {
     ui.activeCell = null;
     ui.pendingTags = [];
+    ui.pendingImageTagId = '';
+    ui.pendingImageTagData = '';
   });
 
   const seqToggle = $id('cellSequenceToggle');
@@ -9553,6 +10020,75 @@ function bindEvents() {
     $id('searchSequenceToggle').setAttribute('aria-pressed', ui.searchIncludeSequence ? 'true' : 'false');
     scheduleSearchResults();
   });
+
+  const pickImageTag = (target) => {
+    ui.imageTagPickerTarget = target;
+    $id('imageTagGalleryInput')?.click();
+  };
+  $id('cellImageTagGallery')?.addEventListener('click', () => pickImageTag('cell'));
+  $id('batchImageTagGallery')?.addEventListener('click', () => pickImageTag('batch'));
+  $id('cellImageTagCamera')?.addEventListener('click', () => openImageTagCamera(applyCellImageTagData));
+  $id('batchImageTagCamera')?.addEventListener('click', () => openImageTagCamera(applyBatchImageTagData));
+  $id('cellImageTagRemove')?.addEventListener('click', removeCellImageTagData);
+  $id('batchImageTagRemove')?.addEventListener('click', removeBatchImageTagData);
+  $id('imageTagGalleryInput')?.addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    const target = ui.imageTagPickerTarget;
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const data = await normalizeImageTagFile(file);
+      if (!data) return;
+      if (target === 'cell') applyCellImageTagData(data);
+      else if (target === 'batch') applyBatchImageTagData(data);
+    } catch (error) {
+      toast('图片处理失败：' + error.message, 'error');
+    }
+  });
+  $id('imageTagCameraShot')?.addEventListener('click', captureImageTagCamera);
+  $id('imageTagCameraCancel')?.addEventListener('click', closeImageTagCamera);
+  $id('imageTagCameraCancelBtn')?.addEventListener('click', closeImageTagCamera);
+  $id('imageTagCameraDialog')?.addEventListener('close', () => {
+    stopImageTagCamera();
+    ui.imageTagCameraCallback = null;
+  });
+  $id('imageTagCropConfirm')?.addEventListener('click', confirmImageTagCrop);
+  $id('imageTagCropCancel')?.addEventListener('click', cancelImageTagCrop);
+  $id('imageTagCropCancelBtn')?.addEventListener('click', cancelImageTagCrop);
+  $id('imageTagCropDialog')?.addEventListener('close', () => {
+    if (ui.imageTagCrop) settleImageTagCrop(null);
+  });
+  const cropCanvas = $id('imageTagCropCanvas');
+  cropCanvas?.addEventListener('pointerdown', (event) => {
+    const state = ui.imageTagCrop;
+    if (!state) return;
+    const rect = cropCanvas.getBoundingClientRect();
+    state.drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      x: state.x,
+      y: state.y,
+      unitX: 480 / Math.max(1, rect.width),
+      unitY: 360 / Math.max(1, rect.height)
+    };
+    try { cropCanvas.setPointerCapture(event.pointerId); } catch (error) { /* ignore */ }
+    event.preventDefault();
+  });
+  window.addEventListener('pointermove', (event) => {
+    const state = ui.imageTagCrop;
+    if (!state?.drag || event.pointerId !== state.drag.pointerId) return;
+    state.x = state.drag.x + (event.clientX - state.drag.startX) * state.drag.unitX;
+    state.y = state.drag.y + (event.clientY - state.drag.startY) * state.drag.unitY;
+    clampImageTagCrop(state);
+    drawImageTagCrop();
+  });
+  const endCropDrag = (event) => {
+    const state = ui.imageTagCrop;
+    if (state?.drag && event.pointerId === state.drag.pointerId) state.drag = null;
+  };
+  window.addEventListener('pointerup', endCropDrag);
+  window.addEventListener('pointercancel', endCropDrag);
 
   $id('photoInput')?.addEventListener('change', handlePhotoInputChange);
   $id('addPhotoBtn')?.addEventListener('click', () => {
@@ -9733,6 +10269,13 @@ function bindEvents() {
   });
 
   $id('printPdfBtn')?.addEventListener('click', printPdf);
+  $id('pdfOptionsConfirm')?.addEventListener('click', () => {
+    const includeSequence = Boolean($id('pdfIncludeSequence')?.checked);
+    const includeImages = Boolean($id('pdfIncludeImageLabels')?.checked);
+    $id('pdfSequenceDialog')?.close();
+    openPdfPreview(includeSequence, includeImages);
+  });
+  $id('pdfOptionsCancel')?.addEventListener('click', () => $id('pdfSequenceDialog')?.close());
   $id('pdfCancelBtn')?.addEventListener('click', () => $id('pdfDialog')?.close());
   const pdfDialog = $id('pdfDialog');
   pdfDialog?.addEventListener('close', () => {
